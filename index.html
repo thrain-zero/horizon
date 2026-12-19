@@ -266,9 +266,278 @@ body[data-mode=throw] #sequence{bottom:calc(var(--base) + 23px)}
  #aimKey{font-size:12px}#aimName{font-size:8px}
 }
 
+/* Sky selector and scene controls */
+body:not([data-mode=explore]) #scenes{display:none}
+#scenes{display:flex;align-items:stretch;padding:4px;gap:1px;position:absolute;top:50%;left:46%;transform:translate(-50%,-50%);border-radius:60px;height:47px;pointer-events:auto;background-color:#0b0e15c9}
+#scenes button{gap:9px;font-size:13px;letter-spacing:.01em;font-weight:500;color:#dedee2;border-radius:40px;padding:0 clamp(12px,1.28vw,24px)}
+#scenes button:hover,#focus:hover{background:#ffffff12;color:#fff}
+#scenes button[aria-pressed=true]{color:#ffdaab;background:#f9c48320;box-shadow:inset 0 0 0 1px #f6ce9859}
+#scenes i{width:19px;height:19px}
+#scenes button:not([aria-pressed=true]) i{color:#cdced4}
+#explorer .alternative{grid-template-columns:1fr 1fr}
+#binaryActions .track,#donorActions .track,#skyActions .track{flex:none}
+#binaryActions svg[viewBox="0 0 42 22"]{color:var(--gold)}
+#waves[aria-checked=true],#followStar[aria-checked=true],#driftSwitch[aria-checked=true]{border-color:#f6ca9070}
+#focus{padding:0 14px;height:35px;border-radius:40px;gap:9px;font-size:13px;font-weight:500;margin-right:9px;color:#f8d6a9;border-color:#f6ca9059;background-color:#20191185}
+#focus i{width:16px;height:16px}
+#focus[aria-pressed=true]{color:#f1ebe4;border-color:var(--line);background-color:#0b0e1570}
+#skyLight{display:flex;align-items:center;pointer-events:auto;gap:14px;cursor:pointer;border:1px solid var(--line)}
+#skyLight i{color:var(--gold)}
+#skyLight output{font-variant-numeric:tabular-nums;width:3.2em;text-align:right}
+#skyLight input{margin:0;width:clamp(90px,9vw,166px);accent-color:var(--gold)}
+body[data-scene=sky] #labels{display:none}
+#placeStar[aria-pressed=true]{background:#ffe6bd}
+body.placing #space{cursor:crosshair}
+#explorer h1{white-space:nowrap}
+#explorer .facts span{white-space:nowrap}
+#sceneTitle{font:inherit;color:inherit;margin:0;vertical-align:baseline}
+#sceneTitle sup{color:var(--gold);font-size:.8em;vertical-align:top;margin-left:.025em;top:auto}
+#legend[data-pair] .pin{transition:background .15s,color .15s}
+body[data-scene=donor] .facts i,body[data-scene=binary] .facts i{flex:none}
+#guide h2{margin-right:12px}
+#guide strong{display:inline;font-weight:600;color:#ffe4bb}
+#guide{overflow-wrap:anywhere}
+@media(min-width:1700px){
+ #scenes{height:52px}#scenes button{font-size:15px;padding:0 23px}#scenes i{width:22px;height:22px}
+ #focus{height:39px;font-size:15px}
+}
+@media(max-width:1110px){
+ #scenes{left:44%;height:45px}#scenes button{font-size:12px;padding:0 12px;gap:6px}
+ #scenes i{height:17px;width:17px}
+}
+@media(max-width:960px){
+ #scenes button{padding:0 11px}#scenes i{display:none}
+ #scenes{left:42%;height:43px}.tools{gap:8px}
+ #focus{padding:0 12px;margin-right:2px}
+ .tips{left:46%}
+}
+@media(max-width:865px){
+ #scenes{top:calc(100% + 17px);left:50%;transform:translateX(-50%);height:45px}
+ #scenes button{gap:8px;font-size:13px;padding:0 15px}#scenes i{display:inline-flex;width:18px;height:18px}
+ #explorer .alternative{grid-template-columns:1fr 1fr}
+ #explorer #skyActions{grid-template-columns:.8fr 1.4fr}
+ #skyLight{justify-content:center}#skyLight input{width:min(23vw,150px)}
+ .tips{left:44%;gap:10px}
+ @media(min-width:651px){.tips>span:nth-child(3),.tips em{display:none}}
+}
+@media(max-width:650px){
+ #scenes{height:41px;top:calc(100% + 13px);max-width:100%;width:max-content}
+ #scenes button{font-size:12px;padding:0 12px;gap:6px}#scenes i{width:16px;height:16px}
+ #zoom{gap:3px}#zoom .divider{margin:0 3px}
+ #focus{padding:0 11px;height:32px;gap:6px;font-size:12px}
+ #skyLight{gap:8px}#skyLight input{min-width:0;flex:auto}
+ #explorer .alternative button,#skyLight{font-size:13px;gap:8px}
+ #binaryActions svg[viewBox="0 0 42 22"]{width:30px}
+ #explorer #skyActions{grid-template-columns:1fr 1.5fr}
+ .facts{font-size:clamp(10px,2.91vw,13px)}
+}
+@media(max-width:480px){
+ #scenes{width:100%;padding:3px;gap:0;height:39px}#scenes button{padding:0;flex:auto;gap:5px;font-size:clamp(10px,2.84vw,13px)}
+ #scenes i{width:15px;height:15px}
+ .playback{gap:5px}#zoom .control{width:32px}#zoom .divider{margin:0 2px}
+ #focus{margin-right:4px;padding:0 10px;font-size:11px}
+ #focus i{height:14px;width:14px}
+ #info{width:30px}
+ #binaryActions .action,#explorer #skyLight{padding:0 8px}
+ #explorer .alternative button,#skyLight{font-size:12px;gap:7px}
+}
+@media(max-width:380px){
+ #scenes i,#focus i,#binaryActions svg[viewBox="0 0 42 22"]{display:none}
+ #explorer .facts{gap:6px;font-size:10px}#explorer .alternative button,#skyLight{font-size:11px}
+ .playback{gap:1px}
+ #explorer #soloActions{grid-template-columns:1fr .62fr 1.16fr}
+ #soloActions button{padding:0 5px;font-size:10.5px;min-width:0;gap:4px}
+ #soloActions button i{width:14px;height:14px}
+}
+@media(max-width:350px){
+ #explorer #soloActions button i{display:none}
+ #explorer #soloActions button{font-size:10px;padding:0 3px}
+ #explorer .title h1{font-size:clamp(28px,9.6vw,33px)}
+ #explorer .facts{font-size:9.7px}
+ #explorer .hero .eyebrow{font-size:8.5px;gap:6px;letter-spacing:.14em}
+ body[data-mode=explore] #zoom .control{width:28px}
+ body[data-mode=explore] #focus{padding:0 7px}
+}
+@media(max-height:610px) and (min-width:680px) and (max-width:865px){
+ #scenes{left:42%;top:50%;transform:translate(-50%,-50%);height:37px;padding:3px}
+ #scenes i,.brand span{display:none}#scenes button{padding:0 9px;font-size:11px}
+ #scenes{left:37%}
+ #explorer .alternative{grid-template-columns:auto auto}#explorer .alternative button{padding:0 14px}
+}
+@media(max-height:470px){
+ #focus{height:30px}#scenes{height:35px;padding:2px}
+ #explorer .alternative button{padding:0 9px;font-size:11px}
+ #binaryActions svg[viewBox="0 0 42 22"]{display:none}
+ #skyLight input{width:90px}
+}
+@media(max-height:470px) and (max-width:620px){
+ #explorer .alternative .track{width:23px;height:15px}
+ #scenes{top:calc(100% + 5px)}
+ #scenes button{font-size:11px}
+ #explorer .alternative i,#skyLight i{display:none}
+}
+
+/* Scene selector, instrument readout and tracking controls */
+#shakePower{width:100%;accent-color:var(--gold);margin:0 0 5px;touch-action:none}
+#shakeAmount{color:var(--gold)}
+#preferences .tuning:has(#shakeAmount){height:37px}
+#preferences .note:has(+ .tuning){margin:4px 0 15px}
+body.onGround #labels{display:none}
+body.onGround #naked[aria-pressed=true]{color:var(--gold);border-color:#f6ca9077}
+@media(max-width:420px){
+ body[data-scene=planet] #targets button{padding:0 6px;font-size:clamp(9.3px,2.68vw,11px)}
+}
+body:not([data-mode=explore]) #targets{display:none}
+#scenes{left:45%}
+#scenes button{padding:0 clamp(11px,1.1vw,22px)}
+#targets{position:absolute;left:45%;transform:translateX(-50%);top:calc(100% + 12px);display:flex;pointer-events:auto;padding:3px;border-radius:32px;background-color:#090d13cc}
+#targets button{height:29px;padding:0 14px;font-size:12px;border-radius:23px;color:#dddfe6}
+#targets button:hover{background-color:#fff1}
+#targets [aria-pressed=true]{color:var(--gold);background-color:#f6ca9019;box-shadow:inset 0 0 0 1px #f6ca9038}
+#orbitControl{display:flex;align-items:center;pointer-events:auto;gap:10px}
+#planetOrbit{width:clamp(65px,6.2vw,120px);accent-color:var(--gold);margin:0;touch-action:none}
+#orbitControl output{color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:3em}
+#placeStar[aria-pressed=true]{color:#2d1b06}
+#orbitView[aria-pressed=true]{border-color:#f6ca9070;color:var(--gold)}
+#planetActions .track{flex:none}
+#explorer :is(#binaryActions,#donorActions,#planetActions) .action{padding:0 clamp(17px,1.45vw,30px);font-size:clamp(13px,1vw,17px)}
+#mergerTools{display:none;position:absolute;left:47%;transform:translateX(-50%);border-radius:32px;align-items:center;background:#0b0e15de;padding:4px}
+body[data-mode=merge] #mergerTools{display:flex}
+#mergerTools button{font-size:13px;font-weight:500;gap:10px;border-radius:25px;height:36px;padding:0 16px}
+#mergerTools button:hover{background:#ffffff12}
+#mergerTools [aria-pressed=true],#mergerTools [aria-checked=true]{color:var(--gold);background:#ffe2b217}
+#mergerTools #jumpFilm{color:var(--gold);border:1px solid #f6ca9047}
+@media(max-width:990px){
+ #mergerTools{left:50%;top:calc(100% + 12px)}
+ #mergerTools button{height:32px;font-size:12px;padding:0 13px}
+}
+@media(max-width:460px){
+ #mergerTools{padding:3px;max-width:100%}
+ #mergerTools button{height:29px;padding:0 10px;gap:6px;font-size:clamp(9.5px,2.84vw,12px)}
+ #mergerTools #waveFilm{padding:0 9px}
+ #mergerTools .track{flex:none}
+}
+@media(max-width:355px){
+ #mergerTools button{padding:0 6px}
+}
+#waveTrack{bottom:calc(var(--base) + 37px);width:clamp(106px,16vw,235px);left:50%;transform:translateX(-50%);z-index:2}
+#waveTrack svg{width:100%}
+@media(max-width:1150px){
+ #scenes,#targets{left:44%}
+ #scenes button{font-size:12px;gap:6px;padding:0 10px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{padding:0 13px;gap:7px;font-size:13px}
+ #waves svg[viewBox="0 0 42 22"]{width:27px}
+ body:is([data-scene=binary],[data-scene=donor],[data-scene=planet]) #explorer h1{font-size:42px}
+}
+@media(min-width:866px) and (max-width:1050px){
+ #scenes i{display:none}
+ #scenes,#targets{left:42%}
+ #targets button{padding:0 12px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{padding:0 11px;font-size:12px}
+ #explorer #binaryActions #waves svg{display:none}
+}
+@media(max-width:865px){
+ #scenes,#targets{left:50%}#targets{top:calc(100% + 71px)}
+ #explorer :is(#binaryActions,#donorActions){grid-template-columns:1.12fr 1fr .89fr}
+ #explorer #planetActions{grid-template-columns:1.16fr .86fr 1fr}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{min-width:0;padding:0 7px;gap:7px;font-size:13px}
+ #orbitControl{justify-content:center}
+}
+@media(max-width:650px){
+ #targets{top:calc(100% + 62px)}
+ #targets button{padding:0 10px;height:27px;font-size:11px}
+ #scenes button{padding:0 10px;gap:5px;font-size:11px}
+ #scenes i{width:15px;height:15px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{font-size:clamp(10px,2.66vw,13px);gap:5px;padding:0 4px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action i{width:15px;height:15px}
+ #explorer #binaryActions #waves svg,#orbitControl>span{display:none}
+ #orbitControl input{min-width:26px;width:min(14vw,82px)}
+ #waveTrack{display:none}
+ #explorer #donorActions{grid-template-columns:1.04fr .93fr 1.03fr}
+ #explorer #planetActions{grid-template-columns:1fr .86fr 1.07fr}
+ body:is([data-scene=binary],[data-scene=donor],[data-scene=planet]) #explorer h1{font-size:clamp(32px,9.8vw,43px)}
+}
+@media(max-width:510px){
+ #scenes{width:100%;padding:3px}
+ #scenes button{flex:auto;gap:4px;padding:0;font-size:clamp(10px,2.79vw,12px)}
+ #scenes i{display:none}
+ #targets{width:max-content;max-width:100%;top:calc(100% + 60px)}
+ #targets button{padding:0 11px;flex:auto}
+ #explorer #planetActions .action i,#explorer #incline i{display:none}
+}
+@media(max-width:380px){
+ #scenes button{font-size:10px}
+ #targets button{padding:0 8px;font-size:10px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action i{display:none}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{font-size:10px;gap:3px}
+}
+@media(max-width:350px){
+ #scenes button{font-size:9.3px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{font-size:9.4px;gap:3px}
+ #explorer #binaryActions{grid-template-columns:1.2fr 1fr .74fr}
+ body:is([data-scene=binary],[data-scene=donor],[data-scene=planet]) #explorer h1{font-size:29px}
+}
+@media(max-height:610px) and (min-width:680px) and (max-width:865px){
+ #scenes,#targets{left:36%}
+ #scenes{top:50%}
+ #scenes button{font-size:11px;padding:0 7px}
+ #targets{top:calc(100% + 7px)}
+ #targets button{padding:0 8px;font-size:10px;height:24px}
+ body:is([data-scene=binary],[data-scene=donor],[data-scene=planet]) #explorer h1{font-size:30px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{font-size:11px;padding:0 9px}
+ #explorer #waves svg,#explorer #orbitControl>span{display:none}
+ #explorer #planetOrbit{width:50px}
+}
+@media(max-height:470px){
+ body:is([data-scene=binary],[data-scene=donor],[data-scene=planet]) #explorer h1{font-size:clamp(18px,3.5vw,28px)}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{font-size:11px;gap:5px;padding:0 8px}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action i{display:none}
+ #waveTrack{bottom:calc(var(--base) + 16px);width:100px}
+}
+@media(max-height:610px) and (max-width:679px){
+ #targets{top:calc(100% + 48px)}
+ #scenes{top:calc(100% + 6px)}
+ #explorer :is(#binaryActions,#donorActions,#planetActions) .action{font-size:10px;gap:4px;padding:0 6px}
+ #explorer .alternative .track{display:none}
+ #explorer .alternative [aria-checked=true]{color:var(--gold);background-color:#63451e}
+ #explorer .alternative input{width:49px}
+}
+@media(min-width:680px) and (max-width:865px) and (min-height:611px) and (max-height:640px){
+ #scenes{top:calc(100% + 12px);transform:translateX(-50%);left:50%}
+ #targets{top:calc(100% + 65px)}
+}
+@media(max-width:350px){
+ body[data-mode=merge] #leave{padding:0 9px;font-size:11px;gap:6px}
+ body[data-mode=merge] .tools .circle{height:31px;width:31px}
+ body[data-mode=merge] #range{font-size:12px}
+}
+@media(max-height:470px) and (max-width:679px){
+ #explorer .hero :is(.eyebrow,.facts), #explorer #soloActions i{display:none}
+ #explorer .hero h1{font-size:clamp(16px,3.4vw,21px);margin:0}
+ #explorer .actions{gap:5px}
+ #explorer #info{width:28px}
+ #targets{top:calc(100% + 44px)}
+}
+@media(max-height:470px) and (min-width:540px) and (max-width:679px){
+ body[data-mode=explore] .brand{display:none}
+ body[data-mode=explore] header{justify-content:flex-end}
+ #scenes{top:50%;left:0;transform:translateY(-50%);width:calc(100% - 223px)}
+ #scenes button{padding:0 3px;flex:auto;font-size:clamp(9px,1.73vw,11px)}
+ #scenes i{display:none}
+ #targets{top:calc(100% + 9px)}
+}
+@media(max-width:460px) and (max-height:470px){
+ #explorer .title h1{display:none}
+ #explorer .actions{flex:1}
+ #explorer .actions .action{flex:auto}
+}
+@media(max-height:470px) and (min-width:651px) and (max-width:679px){
+ #scenes{width:calc(100% - 263px)}
+}
+
 </style>
 </head>
-<body data-mode="explore">
+<body data-mode="explore" data-scene="single">
 <svg xmlns="http://www.w3.org/2000/svg" id="icons" aria-hidden="true"><symbol viewBox="0 0 24 24" id="ic-adjust"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol><symbol viewBox="0 0 24 24" id="ic-target"><circle cx="12" cy="12" r="7.7"/><path d="M1 12h5M12 1v5m6 6h5M12 18v5"/><circle cx="12" cy="12" r="1.2"/></symbol><symbol viewBox="0 0 24 24" id="ic-sound"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol><symbol viewBox="0 0 24 24" id="ic-mute"><path d="M3 10v4m4-6v9m5-14v7m0 5v6m5-14v6m4-3v4M3 3l18 18"/></symbol><symbol viewBox="0 0 24 24" id="ic-expand"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></symbol><symbol viewBox="0 0 24 24" id="ic-shrink"><path d="M4 8h4V4m8 0v4h4M8 20v-4H4m12 4v-4h4"/></symbol><symbol viewBox="0 0 24 24" id="ic-close"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol viewBox="0 0 24 24" id="ic-back"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol viewBox="0 0 24 24" id="ic-arrow"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="ic-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol><symbol viewBox="0 0 24 24" id="ic-mass"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m-15.6 0 1.5-1.5M18.3 5.7l1.5-1.5"/></symbol><symbol viewBox="0 0 24 24" id="ic-distance"><path d="M10 2c-.8 6-2 7.2-8 8 6 .8 7.2 2 8 8 .8-6 2-7.2 8-8-6-.8-7.2-2-8-8Zm9 12v7m-3.5-3.5h7"/></symbol><symbol viewBox="0 0 24 24" id="ic-throw"><circle cx="7.6" cy="16.4" r="4.6"/><path d="m4.2 13.2 9-9M11 19.5l8-8m-6 .1 8-8"/></symbol><symbol viewBox="0 0 24 24" id="ic-fly"><path d="M8 16c-1.7-5.9 4.4-12.8 12.8-13-.3 8.1-6.9 14.8-12.8 13Zm2-8.5C6 7.4 4.4 9 3 12.3l4.7.8m8.9.6c.2 3.9-1.1 5.7-4.7 7.1l-.9-4.7M5.8 16.9c-1.6.1-2.5 1.2-2.9 4 2.8-.3 3.8-1 4.1-2.7"/><circle cx="15.3" cy="8.6" r="1.5"/></symbol><symbol viewBox="0 0 24 24" id="ic-dive"><path d="M2 15c6.5-1.2 13.5-3.5 20-6M5 11a7.1 7.1 0 0 1 13.1-3.2M19 13a7.1 7.1 0 0 1-13 3.3"/><path d="M8.3 10.1a4.4 4.4 0 0 1 7.1-1.4m.4 5.1a4.4 4.4 0 0 1-7 1.5" opacity=".63"/></symbol><symbol viewBox="0 0 24 24" id="ic-down"><path d="m6 9 6 6 6-6"/></symbol><symbol viewBox="0 0 24 24" id="ic-plus"><path d="M12 5v14m-7-7h14"/></symbol><symbol viewBox="0 0 24 24" id="ic-minus"><path d="M5 12h14"/></symbol><symbol viewBox="0 0 24 24" id="ic-reset"><path d="M4.5 9a8 8 0 1 1-.2 5M4 4.5v5h5"/></symbol><symbol viewBox="0 0 24 24" id="ic-pause"><path stroke-width="3.1" d="M8.5 5.5v13m7-13v13"/></symbol><symbol viewBox="0 0 24 24" id="ic-play"><path d="M6.5 4.8v14.4L19 12z" fill="currentColor"/></symbol><symbol viewBox="0 0 24 24" id="ic-mouse"><rect width="13" height="20" x="5.5" y="2" rx="6.5"/><path d="M12 6v4"/></symbol><symbol viewBox="0 0 24 24" id="ic-orbit"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-29 12 12)"/><circle cx="12" cy="12" r="2.5"/><path d="m7 18 1.5 1.3L8 21"/></symbol><symbol viewBox="0 0 24 24" id="ic-eye"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol viewBox="0 0 24 24" id="ic-tick"><path d="m5 12 4.3 4.4L19 7"/></symbol></svg>
 <canvas id="space" tabindex="0" aria-label="Interactive 3D view of Sagittarius A*. Drag or press arrow keys to orbit. Use plus and minus to zoom."></canvas>
 <canvas id="sparks" aria-hidden="true"></canvas>
@@ -306,6 +575,28 @@ body[data-mode=throw] #sequence{bottom:calc(var(--base) + 23px)}
  </g></svg><span>Horizon</span>
  </div>
  <button class="glass action" id="leave" hidden data-sound="back"><i data-icon="back"></i><span>Exit flight</span></button>
+<nav id="scenes" class="glass" aria-label="Sky scene">
+  <button data-scene="sky" aria-label="Stars only" title="Remove the black hole and all lensing (1)" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M9 4c-.5 6-1.7 7.7-7 8.5C7 13 8.6 15 9 21c.6-6 2.2-7.5 7-8.5C11 11.9 9.6 10 9 4ZM18.5 2v7M15 5.5h7M19 16v5m-2.5-2.5h5"/></svg></i>Stars only</button>
+  <button data-scene="single" aria-label="Single black hole" title="One black hole · Sagittarius A* (2)" aria-pressed="true"><i data-icon="dive"></i>Single</button>
+  <button data-scene="binary" aria-label="Binary black holes" title="Add an equal-mass black hole (3)" aria-pressed="false"><i><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="8" r="3.6"/><path d="M2 11C3 6.8 8.8 3 13.3 3.3M22 13c-1 4.2-6.8 8-11.3 7.7"/></svg></i>Binary</button>
+  <button data-scene="donor" aria-label="Donor star" title="Add a larger star feeding a black hole (4)" aria-pressed="false"><i><svg viewBox="0 0 24 24"><circle cx="16" cy="8" r="4.1"/><path d="m14 1 .25 1M22 5l-1 .4M20.6 13l.8.8M9 5l1 .4M17 15.5l-.2-.9M13 11c-1.2 2.8-6.6.7-9.1 3.4A4.2 4.2 0 1 0 11 18M1 19.5l12-3"/></svg></i>Donor star</button>
+  <button data-scene="planet" aria-label="Orbiting planet" title="Place a planet in orbit (5)" aria-pressed="false"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M5 11c-3 1.8-4.5 3.3-3.9 4.4 1 1.9 6.7 1 12.6-1.2S24 9.5 23 8c-.5-.8-2.5-.9-5.3-.4"/></svg></i>Planet</button>
+ </nav>
+ <nav id="targets" class="glass" aria-label="Zoom target" hidden>
+  <button data-target="system" aria-pressed="true">System</button>
+  <button data-target="star" aria-pressed="false" title="White dwarf surface">Star</button>
+  <button data-target="ground" aria-pressed="false" title="Stand on the rocky planet and look toward the black hole">Surface POV</button>
+  <button data-target="planet" aria-pressed="false" title="Rocky planet close-up">Globe</button>
+  <button data-target="stream" aria-pressed="false" title="Zoom to the plasma stream">Stream</button>
+  <button data-target="disk" aria-pressed="false" title="Zoom to the accretion disk">Disk</button>
+  <button data-target="hole" aria-pressed="false" title="Zoom to the black hole">Black hole</button>
+ </nav>
+ <nav id="mergerTools" class="glass" aria-label="Merger controls">
+  <button id="waveFilm" aria-checked="false" role="switch" hidden title="Magnify the wave shift of distant starlight by 10¹⁴">Amplify waves<span class="track"></span></button>
+  <button id="aboveFilm" aria-pressed="false" title="Look down the orbital axis to see the shrinking orbit">Overhead</button>
+  <button id="jumpFilm" title="Skip ahead to the final orbits">Final orbits</button>
+ </nav>
+
  <div class="tools">
   <button class="glass labelControl" id="labels" role="switch" aria-checked="false" title="Show or hide anatomy labels (L)">Labels<span class="track"></span></button>
   <button class="glass circle" id="tracker" type="button"><i data-icon="target"></i></button>
@@ -326,14 +617,38 @@ body[data-mode=throw] #sequence{bottom:calc(var(--base) + 23px)}
 <main id="explorer" class="chrome">
  <div class="hero">
   <div class="eyebrow"><b></b>Milky Way <span>/</span> Galactic Center</div>
-  <div class="title"><h1>Sagittarius A<span>*</span></h1><button id="info" title="About Sagittarius A* and the simulation" aria-label="About Sagittarius A* and the simulation"><i data-icon="info"></i></button></div>
+  <div class="title"><h1 aria-live="polite"><span id="sceneTitle">Sagittarius A<sup>*</sup></span></h1><button id="info" title="About Sagittarius A* and the simulation" aria-label="About Sagittarius A* and the simulation"><i data-icon="info"></i></button></div>
   <div class="facts"><span><i data-icon="mass"></i>4.3 million solar masses</span><b></b><span><i data-icon="distance"></i>27,000 light-years away</span></div>
  </div>
- <nav class="actions" aria-label="Experiences">
+ <nav id="soloActions" class="actions" aria-label="Experiences">
   <button class="action glass" id="objects" aria-haspopup="dialog"><i data-icon="throw"></i><span>Throw object</span><i data-icon="down" class="chev"></i></button>
   <button class="action glass" id="fly"><i data-icon="fly"></i><span>Flyby</span></button>
   <button class="action primary" id="dive"><i data-icon="dive"></i><span>Enter black hole</span></button>
  </nav>
+<nav class="actions alternative" id="binaryActions" aria-label="Binary controls" hidden>
+  <button id="waves" role="switch" aria-checked="false" class="action glass" title="Magnify the gravitational wave shift of background starlight by 10¹⁵">
+   <svg viewBox="0 0 42 22" width="42" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path id="wavePath" stroke-linecap="round"/></svg><span>Amplify waves</span><span class="track"></span>
+  </button>
+  <button id="incline" class="action glass" title="View the two black holes passing in front of each other"><i data-icon="orbit"></i><span>Edge-on view</span></button>
+  <button id="merge" class="action primary" title="Watch the final orbits, merger and ringdown"><i><svg viewBox="0 0 24 24"><path d="M3 5c8-5 19 2 15 9-2 4-8 3-8-.5M21 19C13 24 2 17 6 10c2-4 8-3 8 .5"/><circle cx="12" cy="12" r="2"/></svg></i>Merge</button>
+ </nav>
+ <nav class="actions alternative" id="donorActions" aria-label="Donor star controls" hidden>
+  <button class="action glass" id="followStar" role="switch" aria-checked="false" title="Orbit with the star to keep it in view">Follow star<span class="track"></span></button>
+  <button id="placeStar" class="action glass" aria-pressed="false" title="Choose where the star starts on its orbit"><i data-icon="target"></i><span>Move star</span></button>
+  <button id="streamFly" class="action primary" title="Fly over the star and follow its plasma to the disk"><i data-icon="fly"></i>Flyby POV</button>
+ </nav>
+ <nav class="actions alternative" id="planetActions" aria-label="Planet controls" hidden>
+  <label id="orbitControl" class="action glass"><span>Phase</span><input id="planetOrbit" aria-label="Position on the orbit" type="range" min="0" max="360" step="1" value="0"><output for="planetOrbit">0°</output></label>
+  <button id="orbitView" class="action glass" aria-pressed="false" title="See the full trajectory and position marker"><i data-icon="orbit"></i><span>Full orbit</span></button>
+  <button id="placePlanet" class="action primary" aria-pressed="false" title="Move the planet along its orbit"><i data-icon="target"></i><span>Move planet</span></button>
+  <button id="naked" hidden class="action glass" aria-pressed="false" title="Natural angular scale at a 53 degree vertical field of view"><i data-icon="eye"></i>1× sky</button>
+  <button id="telescope" hidden class="action primary" aria-pressed="false" title="Track the inner disk with a telephoto lens"><i data-icon="target"></i>Telescope</button>
+ </nav>
+ <nav class="actions alternative" id="skyActions" aria-label="Star field controls" hidden>
+  <button id="driftSwitch" role="switch" aria-checked="true" class="action glass">Sky drift<span class="track"></span></button>
+  <label id="skyLight" class="action glass"><i data-icon="mass"></i><input aria-label="Star brightness" id="skyBrightness" type="range" min="40" max="250" step="5" value="140"><output for="skyBrightness">140%</output></label>
+ </nav>
+
 </main>
 <footer class="chrome">
  <div id="aimHint"><i data-icon="target"></i><span>Drag anywhere to aim. Release to throw.</span></div><div id="aimKey">Aim at the shadow, glowing disk or open sky.</div>
@@ -343,8 +658,9 @@ body[data-mode=throw] #sequence{bottom:calc(var(--base) + 23px)}
   <button id="speed" aria-label="Playback speed" aria-expanded="false"><span>1×</span><i data-icon="down"></i></button>
   <section class="panel" id="rates" hidden aria-label="Playback speed"></section>
  </div>
- <div class="tips"><span><i data-icon="orbit"></i>Drag to orbit</span><em></em><span><i data-icon="mouse"></i><span class="desktop">Scroll to zoom</span><span class="mobile">Pinch to zoom</span></span></div>
+ <div class="tips"><span><i data-icon="orbit"></i><span data-pan>Drag to orbit</span></span><em></em><span><i data-icon="mouse"></i><span class="desktop">Scroll to zoom</span><span class="mobile">Pinch to zoom</span></span></div>
  <div id="zoom">
+  <button id="focus" class="glass" aria-pressed="false" title="Zoom in for detail (Z)"><i data-icon="target"></i><span>Close-up</span></button>
   <button class="control" id="out" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="minus"></i></button>
   <button class="control" id="in" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="plus"></i></button>
   <span class="divider"></span>
@@ -352,6 +668,7 @@ body[data-mode=throw] #sequence{bottom:calc(var(--base) + 23px)}
  </div>
  <button class="action glass" id="retake"><i data-icon="target"></i>Re-aim</button><div class="timeline" hidden><span id="elapsed">0:00</span><input aria-label="Sequence position" type="range" id="seek" min="0" max="1000" value="0"><span id="duration"></span><button id="restart" class="control" aria-label="Restart sequence" title="Restart (R)"><i data-icon="reset"></i></button></div>
 </footer>
+<div id="waveTrack" class="chrome" hidden aria-label="Gravitational wave signal"><svg viewBox="0 0 168 38" fill="none"><path d="M0 19H168" stroke="#ffffff42"/><path id="chirp" stroke="#f6ca90" stroke-width="1.5"/></svg></div>
 <div id="sequence" hidden class="chrome">
  <div class="chapter"><div class="eyebrow" id="filmTitle"></div><h2 id="phase" aria-live="polite"></h2></div>
  <div id="reading"><strong id="range"></strong><small id="unit"></small></div>
@@ -378,6 +695,9 @@ body[data-mode=throw] #sequence{bottom:calc(var(--base) + 23px)}
  <input id="bright" type="range" min="40" max="250" step="5" value="140">
  <button class="tuning" id="starsMove" role="switch" aria-checked="true">Sky drift<span class="track"></span></button>
  <button class="tuning" id="haptics" role="switch" aria-checked="true">Cockpit bumps<span class="track"></span></button>
+ <div class="tuning"><label for="shakePower">Vibration intensity</label><output id="shakeAmount" for="shakePower">100%</output></div>
+ <input id="shakePower" type="range" min="20" max="150" step="5" value="100" aria-label="Cockpit vibration intensity">
+ <p class="note">Close passes shake the cockpit and trigger short pulses on devices that support vibration. The sound button controls the cabin audio.</p>
  <div class="tuning"><label for="resolution">Render quality</label><select id="resolution" aria-label="Render quality">
  <option value="auto">Adaptive HD</option><option value="ultra">Ultra</option><option value="native">Native</option><option value="light">Performance</option>
  </select></div>
@@ -437,6 +757,26 @@ vec3 pinpoint(vec2 st,vec2 dx,vec2 dy,float amount,float width,float optics){
  }
  return flux*amount*mix(vec3(.48,.70,1.),vec3(1.,.73,.44),smoothstep(.15,.84,rnd.x));
 }
+// Angular star layers are stationary on the sky. As the camera resolves
+// smaller angles, reveal progressively fainter stars in the same lensed
+// coordinates. Normalize by the local footprint, never by screen radius.
+vec3 fineSky(vec2 st,vec2 dx,vec2 dy,float area,float sz){
+ float low=1.-smoothstep(.0011,.005,area);
+ if(low<=0.)return vec3(0.);
+ vec3 c=vec3(0.);
+ for(int i=0;i<5;i++){
+  float tier=exp2(1.75*float(i));
+  float a=area*tier*tier;
+  float mask=(1.-smoothstep(.001,.0055,a))*smoothstep(.000021,.00024,a);
+  if(mask<.001)continue;
+  float scale=floor(3360.*tier);
+  vec2 f=st*scale;
+  c+=pinpoint(f,dx*scale,dy*scale,mask*.56,sz*.89,0.);
+  float size=floor(scale*.215);
+  c+=pinpoint(st*size,dx*size,dy*size,mask*(i==0?.24:.66),sz*.95,1.);
+ }
+ return c*low;
+}
 vec3 sky(vec3 dir){
  dir.xz=rot(skyMode.x)*dir.xz;
  dir.xy=rot(-.62)*dir.xy;
@@ -451,15 +791,28 @@ vec3 sky(vec3 dir){
  vec3 small=textureGrad(starTex,st.yx*scale.yx*2.0+.278,dx.yx*scale.yx*1.55,dy.yx*scale.yx*1.55).rgb;
  float det=abs(dx.x*dy.y-dx.y*dy.x);
  float area=det/(frame.y*frame.y);
- float strength=smoothstep(.0,.0014,area)*(.98-.94*smoothstep(.012,.34,area));
+ float strength=(.98-.94*smoothstep(.012,.34,area));
  float sz=clamp(1./(915.*frame.y),.82,3.);
  vec3 points=pinpoint(st*402.,dx*402.,dy*402.,strength*.92,sz,0.)+
   pinpoint(st*833.,dx*833.,dy*833.,strength*.48,sz*.78,0.)+
   pinpoint(st*117.,dx*117.,dy*117.,strength*1.18,sz*1.16,1.);
+ points+=fineSky(st,dx,dy,area,sz);
  vec3 glow=gas*vec3(1.63,1.91,2.34)*(.58+conc*5.22);
  vec3 dust=strength*smoothstep(.0008,.022,area)*(stars*(.70+conc*2.1)+small*(.28+conc*1.57));
+ if(area<.009){
+   float factor=1.-smoothstep(.0002,.009,area);
+   float sc=20.;
+   for(int i=0;i<3;i++){
+    float a=area*sq(sc*.05);
+    float gain=smoothstep(.0004,.014,a)*(1.-smoothstep(.028,.18,a));
+    vec2 k=vec2(sc,.5*sc);
+    dust+=factor*textureGrad(starTex,st*k,dx*k,dy*k).rgb*(.93+conc)*gain;
+    sc*=4.;
+   }
+ }
  return glow+skyMode.y*(points+dust);
 }
+
 vec4 disk(float u,float a,float l,float shift,float order){
  if(u<.048||u>.335)return vec4(0);
  float r=1./u;
@@ -518,7 +871,7 @@ vec3 spacetime(vec2 screen){
  vec3 T=(eX*local.x+eY*local.y)/sn;
  float psi=atan(abs(eR.y),-T.y*sign(eR.y));
  float x=log(max(.00001,sn/(max(.000001,1.+cs)*rel.x)));
- float j=.5+.5*sign(x)*sqrt(abs(x)/6.5);
+ float j=.5+.5*sign(x)*sqrt(abs(x)/max(6.5,log(camera.x)+1.24));
  vec4 ray=textureLod(tableTex,vec2((psi/PI*160.+.5)/161.,(j*1023.+.5)/1024.),0.);
  vec3 Q=eR*cos(psi)+T*sin(psi);
  float a=atan(Q.x,Q.z)/TAU;
@@ -544,6 +897,562 @@ vec3 spacetime(vec2 screen){
  if(camera.x<=3.)c*=shadow;
  return c;
 }
+// Camera basis +Z toward the observer. The orbit is spanned by dirA,dirB.
+uniform int systemKind;
+uniform vec3 dirA,dirB;
+uniform vec2 strain;
+uniform vec4 systemData; // separation in Rs, mass fraction, L1, disk edge
+uniform vec4 gasData;    // Roche potential, impact azimuth, gas clock, Rvol/a
+uniform sampler2D flowTex;
+uniform mat3 pov;
+uniform vec4 collision,orbiter;
+struct PathLight {vec3 rgb; float pass; vec3 dir;};
+vec3 worldDir(vec3 v){
+ vec3 eR=vec3(sin(camera.y)*cos(camera.z),sin(camera.z),cos(camera.y)*cos(camera.z));
+ vec3 eX=vec3(cos(camera.y),0.,-sin(camera.y));
+ return eX*v.x+cross(eR,eX)*v.y+eR*v.z;
+}
+// Additional light from the cool outer disk, stream and hot spot.
+// Projected in the physical orbital plane at the first ray crossing.
+vec4 overflow(float u,vec3 radial){
+ float sep=systemData.x, rim=systemData.w,l1=systemData.z;
+ if(u<=0.||u*sep<1.02||u>.168)return vec4(0.);
+ float r=1./(u*sep);
+ float ang=atan(dot(radial,dirB),dot(radial,dirA));
+ float age=gasData.z;
+ float px=clamp(frame.y*camera.x/(lens.x*sep),.0002,.023);
+ float lod=clamp(log2(px*780.)-.7,.0,4.);
+ float hit=gasData.y;
+ vec3 color=vec3(0.);float alpha=0.;
+ if(r<rim+.035){
+   float lr=log(r/rim),w=sqrt((1.-systemData.y)/(r*r*r))-1.;
+   // Two reset phases avoid unlimited shear of the gas texture.
+   float s=mod(age,1.2),t=mod(age+.6,1.2);
+   float layer=smoothstep(.0,.6,abs(s-.6));
+   vec2 coord=vec2(ang/TAU-lr*.76, .77+.29*lr);
+   vec2 flow=vec2(w/TAU,-.022);
+   vec3 n=mix(textureLod(gasTex,coord-flow*s,lod).rgb,textureLod(gasTex,coord-flow*t,lod).rgb,layer);
+   float fil=textureLod(gasTex,vec2(2.*ang/TAU-.5*lr-age*.2,.48+.37*lr),lod+.6).g;
+   float density=exp2(dot(n-.5,vec3(2.06,1.52,.82))+(fil-.5)*2.18);
+   float inside=smoothstep(.046,.083,r)*(1.-smoothstep(rim-.058,rim+.005,r));
+   float spiral=ang-hit+4.55*lr;
+   float wake=exp(-9.*(1.-cos(spiral)))*exp(1.46*lr);
+   float fineWake=exp(-55.*(1.-cos(spiral+.14*(n.r-.5))))*exp(1.2*lr);
+   float tide=.86+.14*cos(2.*ang+5.2*lr);
+   float edge=exp(-sq((r-rim+.013)/.016));
+   // The color ramp follows the outer thin-disk T ~ r^(-3/4) trend.
+   float heat=sat(.32*(pow(rim/r,.75)-1.));
+   float beta=sqrt(.5*u/(1.-u));
+   float los=cross(cross(dirA,dirB),radial).z;
+   float delta=pow(sqrt(1.-1.5*u)/(1.-beta*los),2.4);
+   float emissivity=((.21+.097/(r+.075))*tide+.57*wake+.41*fineWake)*inside+.091*edge;
+   float depth=emissivity*density*delta;
+   vec3 tint=mix(vec3(1.,.38,.091),vec3(1.,.89,.66),sqrt(heat));
+   color=1.-exp(-tint*depth*1.78);
+   color+=vec3(.04,.085,.16)*heat*smoothstep(.38,2.,depth);
+   alpha=sat(.64*inside+depth*.86);
+ }
+ if(r>rim-.066&&r<l1+.04){
+  float progress=sat((l1-r)/(l1-rim));
+  vec3 stream=textureLod(flowTex,vec2((.5+511.*progress)/512.,.5),0.).rgb;
+  float a=stream.x+max(rim-r,0.)*2.9;
+  float da=atan(sin(ang-a),cos(ang-a));
+  float width=.0085+.008*progress;
+  float y=da*r;
+  float coord=stream.y-age;
+  vec3 n=textureLod(gasTex,vec2(coord*.84,.50+clamp(y*6.,-.43,.43)),lod+.35).rgb;
+  // Successive knots use the integrated flight time, so they spread
+  // as the ballistic stream accelerates toward the disk.
+  float knot=pow(.5+.5*cos(coord*21.+1.1*sin(coord*7.)),5.);
+  float amp=(.47+1.14*n.r)*(.78+.88*knot);
+  float widthAA=sqrt(width*width+.5*px*px);
+  float spread=y/widthAA;
+  float bright=exp(-sq(spread*.97))+.24*exp(-sq(spread*.39))+.043*exp(-sq(spread*.19));
+  float fine=textureLod(gasTex,vec2(coord*1.13,.49+clamp(y*8.,-.46,.46)),lod).g;
+  float mask=smoothstep(rim-.061,rim,r)*(1.-smoothstep(l1,l1+.016,r));
+  float light=bright*mask*amp*exp2((fine-.5)*2.4)*width/widthAA;
+  vec3 tone=mix(vec3(.60,.81,1.),vec3(1.,.59,.22),smoothstep(.06,.83,progress));
+  vec3 hot=vec3(1.,.80,.54);
+  color+=.22*tone*light;
+  alpha=sat(alpha+light*.21);
+  float delta=atan(sin(ang-hit),cos(ang-hit));
+  float join=exp(-sq((r-rim)/.019)-sq(delta/.043));
+  float heat=exp(-sq((r-rim+.015)/.032)-sq((delta-.012)/.15));
+  color+=hot*join*1.31+vec3(1.,.46,.13)*heat*(.38+1.04*n.b+.41*knot);
+  alpha=sat(alpha+join+heat*.5);
+ }
+ return vec4(color,alpha);
+}
+// Dimensionless Roche potential evaluated about the donor. Its zero
+// is the saddle potential computed in the same rotating frame in JS.
+float equipotential(vec3 v){
+ float mu=systemData.y;
+ vec3 a=v+vec3(1.,0.,0.);
+ vec2 k=a.xy-vec2(mu,0.);
+ return (1.-mu)/length(a)+mu/max(length(v),.00001)+.5*dot(k,k)-gasData.x;
+}
+vec3 rotatingAxes(vec3 v){return vec3(dot(v,dirA),dot(v,dirB),dot(v,cross(dirA,dirB)));}
+float starHash(vec3 p){
+ p=fract(p*vec3(.1093,.1031,.1279));
+ p+=dot(p,p.zyx+33.33);
+ return fract((p.x+p.y)*p.z);
+}
+float granules(vec3 v){
+ vec3 c=floor(v),f=fract(v);f=f*f*(3.-2.*f);
+ vec3 i=vec3(1.,0.,0.),j=i.zxy,k=i.yzx;
+ return mix(mix(mix(starHash(c),starHash(c+i),f.x),mix(starHash(c+j),starHash(c+i+j),f.x),f.y),
+            mix(mix(starHash(c+k),starHash(c+k+i),f.x),mix(starHash(c+k+j),starHash(c+i+j+k),f.x),f.y),f.z);
+}
+uniform sampler2D cells;
+vec4 cellField(vec3 p,vec3 w,float level){
+ return textureLod(cells,p.yz,level)*w.x+textureLod(cells,p.zx,level)*w.y+textureLod(cells,p.xy,level)*w.z;
+}
+vec3 photosphere(vec3 q,float mu,float gravity,float footprint){
+ // In the co-rotating frame, advect both the cell pattern and a
+ // slower temperature field. The visible granules are magnified.
+ float t=gasData.z;
+ vec3 u=q;
+ u.yz=rot(.09*sin(q.x*6.+t*.28)+.052*cos(q.y*13.-t*.43))*u.yz;
+ vec3 shear=vec3(.71,-.33,.25);
+ vec3 rough=vec3(granules(u*10.+t*.24*shear),granules(u*11.6-t*.31*shear+5.),
+                 granules(u*14.+t*.22*shear+12.))-.5;
+ vec3 v=u+.062*rough;
+ float eddy=granules(v*39.+vec3(.25,.15,.33)*t)-.5;
+ v+=.013*vec3(eddy,-eddy,eddy)+.008*sin(v.zxy*43.+v.yzx*17.+t*.45);
+ vec3 w=pow(abs(q),vec3(5.));
+ w/=max(.0001,dot(w,vec3(1.)));
+ float lod=max(0.,log2(footprint*585.));
+ vec4 c=cellField(v*1.35+t*.006*shear,w,lod);
+ vec4 f=cellField((v+.007*rough)*5.55-t*.018*shear,w,lod+1.48);
+ vec4 fleck=cellField(q*17.5+t*.029*shear,w,lod+2.94);
+ vec2 uv=vec2(atan(q.y,q.x)/TAU+.5,.5-asin(clamp(q.z,-1.,1.))/PI);
+ vec3 solar=textureLod(bodyTex,uv,lod).rgb;
+ float macro=granules(v*6.2+shear*t*.10);
+ float small=granules(153.*v+t*.32*shear)-.5;
+ float pulse=sin(c.a*6.28+t*1.23+q.z*5.);
+ float seams=.28*c.r+.36*f.r+.27*fleck.r;
+ float bright=(c.g-.49)*.14+(c.b-.5)*.23+(f.g-.5)*.36+(f.b-.5)*.28;
+ bright+=.145*(fleck.b-.5)+.19*small+.29*eddy+.21*(macro-.5)+.045*pulse;
+ float convection=.976+bright-seams;
+ float knots=smoothstep(.60,.90,macro+eddy*.37);
+ float flow=.15*exp(-sq((macro+.41*eddy-.5)*15.));
+ float temp=clamp(convection+flow+.15*knots+.17*(solar.r-.56),.12,1.75);
+ vec3 cool=vec3(.195,.364,.64),hot=vec3(1.03,1.13,1.31);
+ vec3 chroma=mix(cool,hot,smoothstep(.25,1.31,temp));
+ float facing=pow(max(.0,-q.x),4.);
+ chroma=mix(chroma,vec3(1.39,1.06,.85),.34*facing);
+ vec3 light=chroma*(.16+.84*temp)*(.37+.65*pow(mu,.56));
+ light*=.82+.18*clamp(gravity/.87,.0,1.18);
+ light+=vec3(.105,.225,.42)*pow(1.-mu,3.6)*(.77+.63*bright);
+ light+=vec3(.19,.16,.085)*facing*(.3+temp);
+ return light*vec3(.87,.968,1.07)*(.89+.057*small);
+}
+
+vec4 dwarf(vec3 p,vec3 rd){
+ // p = vector from the star to a point on the ray, in binary separations.
+ float closest=-dot(p,rd);
+ vec3 c=p+rd*closest;
+ float b=length(c),rv=gasData.w;
+ if(b>.34)return vec4(0.);
+ float d=max(.0,b/rv-1.);
+ vec3 light=vec3(.32,.62,1.)*(.21*exp(-3.5*d)+.063*exp(-1.5*d));
+ if(b>.129)return vec4(light,0.);
+ c=rotatingAxes(c);rd=rotatingAxes(rd);
+ float lo=-.136,hi=lo;
+ bool found=false;
+ for(int i=0;i<32;i++){
+   hi+=.00625;
+   vec3 v=c+hi*rd;
+   if(v.x>systemData.z-1.&&v.x<1.-systemData.z&&equipotential(v)>0.){found=true;break;}
+   lo=hi;
+ }
+ if(!found)return vec4(light,0.);
+ for(int i=0;i<9;i++){
+   float t=(lo+hi)*.5;vec3 v=c+t*rd;
+   if(v.x>systemData.z-1.&&v.x<1.-systemData.z&&equipotential(v)>0.)hi=t;else lo=t;
+ }
+ vec3 v=c+hi*rd;float mu=systemData.y;
+ vec3 a=v+vec3(1.,0.,0.);
+ vec3 grad=(1.-mu)*a/pow(length(a),3.)+mu*v/pow(length(v),3.)-vec3(a.x-mu,a.y,0.);
+ vec3 N=normalize(grad);
+ float limb=sat(-dot(N,rd));
+ vec3 q=normalize(v);
+ float footprint=frame.y*max(.001,closest+hi)/(lens.x*rv*max(.28,sqrt(limb)));
+ vec3 surface=photosphere(q,limb,length(grad),footprint);
+ return vec4(surface*orbiter.w,1.);
+}
+
+// Nearest point on the ballistic stream in the orbital frame. The
+// interpolated time coordinate moves hot knots along the curved tube.
+vec3 streamCoord(float k){
+ vec3 data=textureLod(flowTex,vec2((.5+511.*k)/512.,.5),0.).xyz;
+ float r=mix(systemData.z,systemData.w,k);
+ return vec3(vec2(cos(data.x),sin(data.x))*r,data.y);
+}
+vec4 plasmaVolume(vec3 start,vec3 ray){
+ vec3 org=rotatingAxes(start),d=rotatingAxes(ray);
+ vec3 to=vec3(.719,.113,0.)-org;
+ if(length(to-d*max(dot(d,to),0.))>.285)return vec4(0.);
+ float best=1e3,f=0.,age=0.;
+ vec3 off=vec3(0.),prev=streamCoord(0.);
+ for(int i=1;i<=14;i++){
+   vec3 next=streamCoord(float(i)/14.);
+   vec3 a=vec3(prev.xy,0.)-org, ab=vec3(next.xy-prev.xy,0.);
+   vec3 projection=ab-d*dot(d,ab);
+   float t=sat(-dot(projection,a)/max(1e-10,dot(projection,projection)));
+   vec3 v=a+t*ab;
+   vec3 delta=v-d*max(.0,dot(v,d));
+   float r2=dot(delta,delta);
+   if(r2<best){
+    best=r2;off=delta;f=(float(i-1)+t)/14.;age=mix(prev.z,next.z,t);
+   }
+   prev=next;
+ }
+ float width=.006+.005*f;
+ if(best>width*width*36.)return vec4(0.);
+ float s=age-gasData.z;
+ float b=sqrt(best)/width;
+ float n=granules(off*145.+vec3(0.,0.,s*6.));
+ float n2=granules(off*318.+vec3(s*17.,.3,2.7));
+ float sheets=textureLod(gasTex,vec2(s*.44+.017*off.x,.44+clamp(off.z*9.+off.y*6.,-.43,.43)),1.2).r;
+ float flux=exp2(1.47*(n-.5)+1.22*(n2-.5)+1.54*(sheets-.5));
+ float pulse=pow(.5+.5*cos(21.*s+1.1*sin(7.*s)),5.);
+ float core=exp(-sq(b*.97)),haze=exp(-sq(b*.45));
+ float fil=.19*exp(-sq((b-1.15-.4*n)*3.6));
+ float energy=(core+.32*haze+fil)*flux*(.84+.9*pulse)*mix(1.,.78,orbiter.z);
+ vec3 gas=mix(vec3(.38,.65,1.),vec3(1.,.43,.115),smoothstep(.06,.84,f));
+ vec3 color=(1.-exp(-gas*energy*1.95))+vec3(.36,.39,.47)*energy*core;
+ return vec4(color,sat(energy*1.25));
+}
+uniform vec4 rockWorld;
+// A small, airless, low-albedo rock. No luminous rim on the night side.
+vec4 rocky(vec3 origin,vec3 ray,vec3 sun){
+ float radius=orbiter.x;
+ vec3 b=origin-dot(origin,ray)*ray;
+ float d=length(b)/radius;
+ if(d>1.55)return vec4(0.);
+ vec3 N=normalize(b/radius-ray*sqrt(max(.0,1.-d*d)));
+ float mu=sat(-dot(ray,N));
+ vec3 n=rotatingAxes(N);
+ n.xz=rot(-.116)*n.xz;
+ vec2 st=vec2(atan(n.y,n.x)/TAU+.5-orbiter.y/TAU,.5-asin(clamp(n.z,-1.,1.))/PI);
+ float projected=radius*lens.x/(max(.01,length(origin))*frame.y);
+ float lod=max(0.,log2(154./max(.25,projected))-.45);
+ vec3 albedo=textureLod(bodyTex,st,lod).rgb;
+ float grain=granules(n*82.)-.5;
+ float terrain=textureLod(bodyTex,st+vec2(.0019,0.),lod).r-albedo.r;
+ float light=max(0.,dot(N,sun)+.14*terrain+.065*grain);
+ vec3 stone=clamp(albedo*1.16+grain*.17-.07,.035,.82);
+ vec3 color=stone*(vec3(.031,.036,.049)+vec3(1.55,1.16,.87)*pow(light,.64));
+ color+=.026*pow(1.-mu,3.)*vec3(1.,.64,.4);
+ float aa=clamp(.8/max(.4,projected),.0015,.45);
+ float alpha=1.-smoothstep(1.-aa,1.+aa,d);
+ return vec4(color*alpha,alpha);
+}
+// Cool outer material. In the orbit overview only, lift the exposure of
+// the surface to show where it ends relative to the two orbital nodes.
+vec4 outerRock(vec3 rd,vec3 hole){
+ vec3 n=cross(dirA,dirB);
+ float den=dot(n,rd);
+ if(abs(den)<.000002)return vec4(0.);
+ float t=dot(n,hole)/den;
+ if(t<=0.)return vec4(0.);
+ vec3 q=rd*t-hole;
+ float r=length(q);
+ if(r<10.||r>=1500.)return vec4(0.);
+ float a=atan(dot(q,dirB),dot(q,dirA))/TAU;
+ float h=log(r/10.)/log(150.);
+ vec3 texel=textureLod(gasTex,vec2(a-1.2*h-frame.w*.003,h),1.3).rgb;
+ float fil=exp2(dot(texel-.5,vec3(2.7,1.71,1.25)));
+ float edge=(1.-smoothstep(1380.,1500.,r))*smoothstep(10.,14.,r);
+ float map=rockWorld.w==1.?1.:0.;
+ float flux=fil*edge*mix(.081*pow(13./r,2.25),.115+.15*pow(300./r,1.21),map);
+ vec3 col=1.-exp(-flux*mix(vec3(1.,.75,.41),vec3(.92,.35,.11),h));
+ return vec4(col,sat(flux*.93+.26*map*edge));
+}
+// Emission of the larger gas disk outside the clearing made by both
+// compact objects. This is a surface-brightness model, not gas dynamics.
+vec4 outerPair(vec3 rd,vec3 origin){
+ vec3 n=cross(dirA,dirB);
+ float denom=dot(n,rd);
+ if(abs(denom)<.00001)return vec4(0.);
+ float t=dot(n,origin)/denom;
+ if(t<0.)return vec4(0.);
+ vec3 q=rd*t-origin;float r=length(q);
+ if(r<5.||r>52.)return vec4(0.);
+ float a=atan(dot(q,dirB),dot(q,dirA)),sep=systemData.x;
+ float edge=mix(1.85*sep,13.,smoothstep(.0,1.,collision.y));
+ edge=max(14.2,edge);
+ float wake=cos(a*2.+3.6*log(r/edge));
+ float band=smoothstep(edge-1.8,edge+2.,r+1.2*wake)*(1.-smoothstep(25.,48.,r));
+ float streams=exp(-sq((wake-.94)*6.))*smoothstep(.56*sep,sep,r)*(1.-smoothstep(edge,edge+4.,r))*(1.-collision.y);
+ vec3 tex=textureLod(gasTex,vec2(a/TAU-.32*log(r)-frame.w*.017,log(r/5.)*.45),1.35).rgb;
+ float energy=exp2(dot(tex-.5,vec3(2.5,1.86,1.57)))*(.21*band*(1.15+.27*wake)+.39*streams)*pow(edge/r,1.7);
+ vec3 color=1.-exp(-vec3(1.,.41,.14)*energy);
+ return vec4(color,sat(.67*band+energy*.71));
+}
+
+uniform sampler2D regolith;
+uniform mat3 siteAxes;
+uniform vec3 siteSun,siteVelocity;
+// Ground coordinates in metres, with an eye height of 1.7 m. Recover
+// the continuous height from a packed, linearly filtered RG texture.
+float groundMap(vec2 p,float lod){
+ return dot(textureLod(regolith,p,lod).rg,vec2(256./257.,1./257.))-.5;
+}
+vec2 turnSlope(vec2 q){return mat2(.8,.6,-.6,.8)*q;}
+float topography(vec2 q,float range){
+ vec2 b=turnSlope(q);
+ float r=range;
+ float ground=.0;
+ if(r<180.)ground+=.47*groundMap(q/13.+vec2(.513,.576),0.)*(1.-smoothstep(42.,180.,r));
+ if(r<1800.)ground+=5.8*groundMap(b/164.+vec2(.032,.962),0.)*smoothstep(7.,72.,r)*(1.-smoothstep(750.,1800.,r));
+ if(r>55.)ground+=63.*groundMap(q/1700.+vec2(.763,.781),0.)*smoothstep(55.,610.,r);
+ if(r>1550.){
+  float crest=groundMap(b/4270.+vec2(.616,.375),0.);
+  float slope=groundMap(b/790.+vec2(.413,.631),0.);
+  float rim=smoothstep(1620.,4150.,r)*(1.-smoothstep(4150.,6050.,r));
+  ground+=rim*(75.+435.*crest+80.*slope);
+ }
+ // Local relief above a curved, airless reference sphere.
+ float cap=.061*r;
+ ground=ground/sqrt(1.+sq(ground/cap));
+ return ground-r*r/4879400.-1.7;
+}
+vec3 groundColor(vec3 ray){
+ vec2 dir=normalize(ray.xz+vec2(.0000001));
+ float slope=ray.y/max(1e-5,length(ray.xz));
+ // All elevations sample the same radii to preserve occlusion at the skyline.
+ float last=.0,r=exp2(.101*floor(log2(1.57/max(.002,.061-slope))/.101));
+ bool hit=false;
+ for(int i=0;i<98;i++){
+  if(slope*r<=topography(dir*r,r)){hit=true;break;}
+  last=r;r*=1.072517;
+  if(r>7100.)break;
+ }
+ if(!hit)return vec3(-1.);
+ for(int i=0;i<8;i++){
+  float d=(r+last)*.5;
+  if(slope*d>topography(dir*d,d))last=d;else r=d;
+ }
+ vec2 q=dir*r;
+ float local=topography(q,r);
+ float pixelSize=max(.0006,frame.y*r/lens.x);
+ float e=max(pixelSize,.00008*r+.0026);
+ vec2 x=vec2(e,0.);
+ vec2 grad=vec2(topography(q+x,length(q+x))-topography(q-x,length(q-x)),
+                 topography(q+x.yx,length(q+x.yx))-topography(q-x.yx,length(q-x.yx)))/(2.*e);
+ float occlusion=1.;
+ for(int i=0;i<12;i++){
+  float t=(.11+.003*r)*exp2(float(i)*.81);
+  vec2 samplePos=q+siteSun.xz*t;
+  float h=topography(samplePos,length(samplePos));
+  occlusion=min(occlusion,smoothstep(-.039,.019,(local-h+e*1.5)/t+siteSun.y));
+ }
+ // Subpixel rock facets, exposed strata and fine scree. Each octave
+ // fades with its footprint so tracking the horizon stays stable.
+ vec3 n=normalize(vec3(-grad.x,1.,-grad.y));
+ float albedo=.0,bump=.0;
+ vec2 g=vec2(.0);
+ for(int k=0;k<4;k++){
+  float tile=.079*exp2(float(k)*4.2);
+  vec2 uv=turnSlope(q)/tile+vec2(.239*float(k),.71);
+  float lod=max(0.,log2(pixelSize*256./tile));
+  vec2 uvx=vec2(max(.002,pixelSize/tile),.0);
+  float level=groundMap(uv,lod);
+  albedo+=level;
+  vec2 dn=vec2(groundMap(uv+uvx,lod),groundMap(uv+uvx.yx,lod))-level;
+  float focus=smoothstep(.001,.035,pixelSize/tile)*(1.-smoothstep(.08,.32,pixelSize/tile));
+  g+=dn*mix(7.,1.3,smoothstep(.005,.09,pixelSize/tile))*(.52+focus);
+  bump+=length(dn);
+ }
+ n=normalize(n+vec3(-g.x,.0,-g.y)*.20);
+ float incidence=dot(n,siteSun);
+ float diffuse=sat(incidence)*occlusion;
+ float rimLight=pow(sat(dot(reflect(ray,n),siteSun)),18.)*occlusion;
+ float stoneTone=sat(.47+albedo*.59+.17*bump);
+ float strata=.58+.42*stoneTone;
+ float skyFill=.29+.71*sat(n.y);
+ vec3 rock=mix(vec3(.048,.062,.099),vec3(.23,.235,.26),stoneTone)*skyFill;
+ rock*=.92+.41*occlusion;
+ vec3 reflected=vec3(1.,.664,.391)*(1.12*pow(diffuse,.77)+.13*rimLight);
+ reflected+=vec3(.095,.052,.025)*sat(.65+incidence)*occlusion;
+ float value=clamp(1.+albedo*.82,.38,1.56);
+ return (rock+reflected)*value*strata+vec3(.025,.021,.013)*smoothstep(160.,3700.,r)*skyFill;
+}
+// Inverse stellar aberration. The input direction points from observer
+// to source. Transform into a static local frame before tracing the ray.
+vec3 staticRay(vec3 d){
+ float g=inversesqrt(1.-dot(siteVelocity,siteVelocity));
+ return normalize(d+siteVelocity*(g*g*dot(d,siteVelocity)/(1.+g)-g));
+}
+
+// Local Schwarzschild scattering map. This uses the same integrated
+// orbits, brightness law and secondary disk images as the solo renderer.
+// Distance rescaling holds the impact parameter fixed between the two
+// lens planes. It is an approximation for a moving, two-body spacetime.
+PathLight scatter(vec3 rd,vec3 center,float boost,bool feed,float mass){
+ float D=length(center);
+ vec3 o=-center/D;
+ float cs=clamp(-dot(rd,o),-1.,1.);
+ vec3 perp=rd+cs*o;
+ float sn=max(1.e-7,length(perp));
+ vec3 T=perp/sn, up=cross(dirA,dirB);
+ float inc=dot(o,up);if(abs(inc)<.00015)inc=inc<0.?-.00015:.00015;
+ float psi=atan(abs(inc),-dot(T,up)*sign(inc));
+ float t=sn/max(1.+cs,1.e-5);
+ float ref=t*D/(camera.x*mass);
+ float x=log(max(1.e-6,ref/rel.x));
+ float j=.5+.5*sign(x)*sqrt(abs(x)/max(6.5,log(camera.x)+1.24));
+ vec4 ray=textureLod(tableTex,vec2((psi/PI*160.+.5)/161.,(j*1023.+.5)/1024.),0.);
+ vec3 Q=o*cos(psi)+T*sin(psi);
+ vec3 world=worldDir(Q);
+ float a=atan(world.x,world.z)/TAU;
+ float l=D*sn*dot(cross(o,T),up)/(rel.w*mass);
+ float edge=(2.*atan(t)-2.*atan(rel.x*camera.x*mass/D))*lens.x;
+ float aa=max(frame.y*.78,.57*fwidth(edge));
+ float shadow=smoothstep(-aa,aa,edge);
+ float phi=ray.w+2.*(atan(ref)-atan(t));
+ vec3 skyRay=ray.w>.0?o*cos(phi)+T*sin(phi):rd;
+ vec4 higher=disk(ray.b,a,l,rel.w,.52);
+ vec4 back=disk(ray.g,a+.5,l,rel.w,.66);
+ vec4 face=disk(ray.r,a,l,rel.w,1.);
+ if(collision.x>.5&&mass<1.1){
+   float cutoff=max(3.47,systemData.x*.405);
+   float scale=mix(.22,1.,smoothstep(4.,10.,systemData.x));
+   face*=scale*smoothstep(1./(cutoff+.87),1./cutoff,ray.r);
+   back*=scale*smoothstep(1./(cutoff+.87),1./cutoff,ray.g);
+   higher*=scale*smoothstep(1./(cutoff+.87),1./cutoff,ray.b);
+ }
+ vec3 c=back.rgb+(1.-back.a)*higher.rgb;
+ float trans=shadow*smoothstep(.0,.06,ray.w)*(1.-higher.a)*(1.-back.a);
+ float w=max(.00018,aa*.88), d=abs(edge);
+ float side=clamp(1.-l*.195,.31,1.55);
+ float ring=side*(.94*exp(-d/w)+.16*exp(-d/(w*3.1))+.045*exp(-d/.0035));
+ c+=vec3(1.,.76,.48)*ring*exposure;
+ c=c*(1.-face.a)+face.rgb;
+ trans*=1.-face.a;
+ if(feed){
+   c*=vec3(1.29,1.43,1.59);
+   vec4 f=overflow(ray.r,Q);
+   c=c*(1.-f.a)+f.rgb;trans*=1.-f.a;
+ }
+ c*=vec3(pow(boost,2.),pow(boost,2.6),pow(boost,3.4));
+ return PathLight(c,trans,skyRay);
+}
+// Plane-wave astrometric response (observer term). For propagation along
+// +Z, h is a transverse traceless 2x2 strain. Inverse-map the apparent
+// direction to the unperturbed sky. The stellar term is omitted.
+vec3 waveSky(vec3 n){
+ vec3 h=vec3(strain.x*n.x+strain.y*n.y,strain.y*n.x-strain.x*n.y,0.);
+ vec3 p=vec3(0.,0.,1.);
+ vec3 dn=.5*((n+p)*dot(n,h)/max(1.e-7,1.+n.z)-h);
+ return normalize(n-dn);
+}
+vec3 systems(vec2 screen){
+ vec2 p=rot(-camera.w)*screen;
+ vec3 rd=normalize(vec3(p,-lens.x));
+ rd.yz=rot(lens.w)*rd.yz;
+ rd.xz=rot(lens.z)*rd.xz;
+ if(systemKind==1)return sky(worldDir(rd));
+ if(systemKind==4&&rockWorld.w>1.5){
+  vec3 local=siteAxes*rd;
+  rd=staticRay(pov*rd);
+  vec3 center=vec3(0.,0.,-camera.x);
+  PathLight hole=scatter(rd,center,1.,false,1.);
+  vec3 above=hole.rgb+hole.pass*sky(worldDir(hole.dir));
+  vec4 cool=outerRock(rd,center);
+  above=above*(1.-cool.a)+cool.rgb;
+  if(local.y<=.058){
+    vec3 ground=groundColor(local);
+    if(ground.x>=0.)return ground;
+  }
+  return above;
+ }
+ rd=pov*rd;
+ if(collision.x>.5)p=lens.x*rd.xy/max(.0001,-rd.z);
+ vec3 origin=vec3(0.,0.,-camera.x);
+ float sep=systemData.x;
+ if(systemKind==2){
+  vec3 combinedLight=vec3(0.);
+  vec4 outer=vec4(0.);
+  if(collision.x>.5){
+   outer=outerPair(rd,origin)*(1.-collision.y);
+   if(collision.y>.0){
+    // A settling quadrupolar distortion of the local critical curve.
+    // The distant stellar deflection is evaluated separately below.
+    float env=exp(-sq(length(rd.xy)*9.));
+    // Align the apparent common shadow with the projected line of centers.
+    float angle=atan(dirA.y,dirA.x)+.58*collision.w;
+    vec2 u=rot(-angle)*rd.xy;
+    float pinch=sq(dirA.x)+sq(dirA.y);
+    u*=1.+vec2(-1.,1.)*env*(.093*collision.z+.36*pinch*(1.-collision.y));
+    vec3 q=normalize(vec3(rot(angle)*u,rd.z));
+    PathLight rem=scatter(q,origin,1.,false,1.9032);
+    combinedLight=rem.rgb+rem.pass*sky(worldDir(waveSky(rem.dir)));
+    if(collision.y>=1.)return combinedLight;
+   }
+  }
+  // Chain deflections from front to rear. Only the distance between
+  // the two planes contributes to the displacement of the rear disk.
+  float signFront=dirA.z>=0.?1.:-1.;
+  vec3 offset=.5*sep*signFront*dirA;
+  vec3 front=origin+offset,rear=origin-offset;
+  float beta=.5*inversesqrt(sep);
+  float radial=signFront*dirB.z*beta;
+  float gammaInv=sqrt(1.-beta*beta);
+  PathLight nearL=scatter(rd,front,gammaInv/(1.-radial),false,1.);
+  float depth=2.*offset.z;
+  float fraction=depth/(-rear.z);
+  vec2 corrected=mix(p,nearL.dir.xy*lens.x/max(.001,-nearL.dir.z),fraction);
+  vec3 rearRd=normalize(vec3(corrected,-lens.x));
+  PathLight farL=scatter(rearRd,rear,gammaInv/(1.+radial),false,1.);
+  float valid=mix(1.,smoothstep(.0,.06,-nearL.dir.z),smoothstep(.0,1.,depth));
+  vec3 toSky=normalize(nearL.dir+valid*(farL.dir-rearRd));
+  vec3 bg=sky(worldDir(waveSky(toSky)));
+  float behindWeight=smoothstep(-.035,.035,dot(rd,cross(dirA,dirB))-dot(normalize(origin),cross(dirA,dirB)));
+  bg=bg*(1.-outer.a*behindWeight)+outer.rgb*behindWeight;
+  outer*=1.-behindWeight;
+  vec3 beyond=mix(bg,farL.rgb+farL.pass*bg,valid);
+  vec3 binary=nearL.rgb+nearL.pass*beyond;
+  float joined=collision.y;
+  if(joined>.0){
+   // The common capture region forms first. Reweight outer transfer
+   // separately to avoid showing a transparent extra photon ring.
+   float radialDist=smoothstep(.029,.158,length(rd.xy));
+   joined=smoothstep(.025+.47*radialDist,.47+.505*radialDist,joined);
+  }
+  return mix(binary,combinedLight,joined)*(1.-outer.a)+outer.rgb;
+ }
+ vec3 hole=origin-(orbiter.z>.5?0.:systemData.y)*sep*dirA;
+ vec3 star=systemKind==4?rockWorld.xyz:hole+sep*dirA;
+ PathLight bh=scatter(rd,hole,1.,systemKind==3,1.);
+ vec3 bg=sky(worldDir(bh.dir));
+ bool behind=star.z<hole.z&&dot(rd,hole)>.0;
+ vec3 anchor=rd*dot(rd,hole);
+ vec3 v=behind?bh.dir:rd;
+ vec4 sun=vec4(0.);
+ if((!behind&&dot(rd,star)>0.)||(behind&&dot(star-anchor,v)>-.13*sep)){
+  if(systemKind==3)sun=dwarf((behind?anchor-star:-star)/sep,v);
+  else sun=rocky(behind?anchor-star:-star,v,normalize(hole-star));
+  // Let the faint exterior glow roll off continuously at the edge
+  // of the front hemisphere on a very close, grazing flight.
+  if(!behind&&sun.a<.001)sun.rgb*=smoothstep(0.,.58,dot(rd,normalize(star)));
+ }
+ vec3 scene=bh.rgb+bh.pass*bg;
+ if(systemKind==3){
+    vec4 gas=plasmaVolume((behind?anchor-hole:-hole)/sep,v);
+    if(behind)scene=bh.rgb+bh.pass*(gas.rgb+(1.-gas.a)*(sun.rgb+(1.-sun.a)*bg));
+    else scene=sun.rgb+(1.-sun.a)*(gas.rgb+(1.-gas.a)*scene);
+ }else{
+  vec4 cool=outerRock(rd,hole);
+  if(behind)scene=bh.rgb+bh.pass*(sun.rgb+(1.-sun.a)*bg);
+  scene=scene*(1.-cool.a)+cool.rgb;
+  if(!behind)scene=sun.rgb+(1.-sun.a)*scene;
+ }
+ return scene;
+}
+
 vec3 objectView(vec3 background, vec2 pos) {
  float id=material.x;
  float px=planet.z*pow(material.z,.25)/frame.y;
@@ -616,7 +1525,8 @@ vec3 objectView(vec3 background, vec2 pos) {
 void main(){
  vec2 pos=(uv-.5)*vec2(frame.x,1.);
  vec2 screen=pos-vec2(frame.z,lens.y);
- vec3 col=spacetime(screen);
+ vec3 col;
+ if(systemKind==0)col=spacetime(screen);else col=systems(screen);
  if(planet.z>0.&&material.w>.0&&length(pos-planet.xy)<max(planet.z*8.,frame.y*2.))col=objectView(col,pos);
  float glare=pow(max(0.,dot(col,vec3(.48,.37,.15))-.18),1.8)*1.58;
  pixel=vec4(col,glare);
@@ -665,9 +1575,9 @@ function trace(R,fall){
  const v=fall*Math.sqrt(U), k=fall===1?1:Math.sqrt(Math.max(0,(1-U)/(1-v*v)));
  const c=(2/3-U)*Math.sqrt(U+1/3)/(U*k);
  const tcrit=(Math.sqrt(Math.max(0,c*c+1-v*v))-c)/(1+v);
- const angle=2*Math.atan(tcrit);
+ const angle=2*Math.atan(tcrit), span=Math.max(6.5,Math.log(R)+1.24);
  for(let j=0;j<M;j++){
-   const w=j/(M-1)*2-1,t=tcrit*Math.exp(w*Math.abs(w)*6.5);
+   const w=j/(M-1)*2-1,t=tcrit*Math.exp(w*Math.abs(w)*span);
    let u=U,p=k*U*((1-v)-(1+v)*t*t)/(2*t),escape=-1;
    let offset=j*(N+1)*4;
    for(let i=0;i<=3*N;i++){
@@ -691,7 +1601,7 @@ function trace(R,fall){
    }
    for(let i=0;i<=N;i++)RAYS[offset+4*i+3]=escape>0?escape:0;
  }
- geodesic={tcrit,angle,k,v};
+ geodesic={tcrit,angle,k,v,span};
  return geodesic;
 }
 
@@ -738,6 +1648,34 @@ function texture(unit,img,repeat=false,clampY=false){
  }
  return tt;
 }
+// Resolution-independent cell boundaries. Sample the tile through three
+// warped projections in the shader so there is no seam at the poles.
+function convectionTile(){
+ const n=26,res=512,grid=[],pixels=new Uint8Array(res*res*4);
+ let seed=173409;
+ function roll(){seed=Math.imul(seed,1664525)+1013904223|0;return (seed>>>0)/4294967296}
+ for(let i=0;i<n*n;i++)grid.push([.12+.76*roll(),.12+.76*roll(),roll(),roll()]);
+ for(let y=0;y<res;y++)for(let x=0;x<res;x++){
+   const p=(x+.5)*n/res,q=(y+.5)*n/res;
+   let closest=100,second=100,value=0,age=0;
+   for(let j=(q|0)-1;j<=(q|0)+1;j++)for(let i=(p|0)-1;i<=(p|0)+1;i++){
+     const a=grid[(j+n)%n*n+(i+n)%n];
+     const r=(p-i-a[0])**2+(q-j-a[1])**2;
+     if(r<closest){second=closest;closest=r;value=a[2];age=a[3]}
+     else if(r<second)second=r;
+   }
+   const k=(y*res+x)*4,d=Math.sqrt(closest),rim=Math.sqrt(second)-d;
+   pixels[k]=255*Math.exp(-rim*rim*104);
+   pixels[k+1]=255*Math.max(0,1-d);
+   pixels[k+2]=value*255;pixels[k+3]=age*255;
+ }
+ texture(9,null,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,res,res,0,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.uniform1i(space.cells,9);
+}
+
 async function setup(){
  if(!gl)throw Error('WebGL 2 is unavailable');
  space=program(document.getElementById('mainShader').textContent);
@@ -753,6 +1691,7 @@ async function setup(){
  texture(1,assets.noise,true,true);texture(2,assets.panorama,true,true);texture(3,assets.stars,true);
  tex=mapNames.map(name=>texture(4,assets[name],true,true));
  texture(5,assets.earth_clouds,true,true);
+ buildFlow(); gl.uniform1i(space.regolith,8);convectionTile();
  buffer=gl.createFramebuffer();renderTex=texture(6);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  post.use();gl.uniform1i(post.scene,6);
@@ -782,9 +1721,10 @@ function render(cam,time,body){
  gl.uniform4f(space.camera,r,az,Math.abs(el)<.00015?(el<0?-.00015:.00015):el,roll);
  gl.uniform4f(space.lens,focal,y,yaw,pitch);
  gl.uniform4f(space.rel,g.tcrit,g.angle,g.v,g.k);
- gl.uniform4f(space.frame,ar,1/h,cam.x||0,time);
+ gl.uniform4f(space.frame,ar,1/h,cam.x||0,scene==="donor"?time*13:time);
  gl.uniform1f(space.exposure,light);
  gl.uniform2f(space.skyMode,skyPhase,starBrightness);
+ sendSystem(cam);
  const shock=cam.shock;
  if(shock)gl.uniform4f(space.shock,...shock);else gl.uniform4f(space.shock,0,0,0,0);
  if(body){
@@ -946,12 +1886,418 @@ const clamp=(a,l=0,u=1)=>Math.max(l,Math.min(u,a)),mix=(a,b,t)=>a+(b-a)*t;
 function smooth(a,b,x){const q=clamp((x-a)/(b-a));return q*q*(3-2*q)}
 function viewScale(){return Math.min(1,innerWidth/innerHeight*1.39)}
 const standard=()=>({r:20,az:0,el:.068,roll:.134,focal:1.46*viewScale(),y:innerWidth<=865&&innerHeight>610?.102:.054,yaw:0,pitch:0,fall:0,fade:1,light:1});
-let orbit={az:0,el:.068,z:1},goal={...orbit};
+let orbit={az:0,el:.068,z:20},goal={...orbit};
+// The two added scenes are hypothetical. Distances use the Schwarzschild
+// radius of ONE hole. In the equal-mass case this is also GM_total / c².
+const pairSeparation=48, pairPeriod=TAU*pairSeparation**1.5*RS/299792.458;
+const pairStrain=RS/(pairSeparation*100*3.085677581e19); // face-on, 100 Mpc
+const starModel=(()=>{
+ const mass=160, q=1/mass, mu=q/(1+q), rs=mass*2.95325;
+ const roche=.49*q**(2/3)/(.6*q**(2/3)+Math.log1p(Math.cbrt(q)));
+ const radius=5500, separation=radius/roche/rs;
+ const period=TAU*Math.sqrt((rs*separation)**3/(1.3271244e11*(mass+1)));
+ // Rotating frame, velocities in a times the orbital angular speed.
+ // Origin on the accretor, donor at (1,0). Solve for the saddle inside it.
+ const potential=x=>(1-mu)/x+mu/(1-x)+.5*(x-mu)**2;
+ const derivative=([x,y,u,v])=>{
+   const g=(1-mu)/Math.hypot(x,y)**3,h=mu/Math.hypot(x-1,y)**3;
+   return [u,v,x-mu+2*v-x*g-(x-1)*h,y-2*u-y*(g+h)];
+ };
+ let lo=.4,hi=.999;
+ for(let i=0;i<55;i++){
+   const x=(lo+hi)/2;
+   if(derivative([x,0,0,0])[2]>0)hi=x;else lo=x;
+ }
+ const l1=(lo+hi)/2, critical=potential(l1);
+ // Circularization scale from the specific angular momentum at L1.
+ // The adopted disk rim lies just outside this radius.
+ const rim=l1**4/(1-mu)*1.025;
+ const count=512, map=new Float32Array(count*4);
+ const step=.001;
+ let s=[l1,0,-.022,0],age=0,i=0;
+ const advance=(s,d,f)=>s.map((v,j)=>v+step*f*d[j]);
+ while(i<count && age<4){
+   const r0=Math.hypot(s[0],s[1]), prev=s;
+   const k1=derivative(s),k2=derivative(advance(s,k1,.5));
+   const k3=derivative(advance(s,k2,.5)),k4=derivative(advance(s,k3,1));
+   s=s.map((x,j)=>x+step*(k1[j]+2*k2[j]+2*k3[j]+k4[j])/6);
+   const r=Math.hypot(s[0],s[1]);
+   while(i<count){
+     const target=mix(l1,rim,i/(count-1));
+     if(r>target)break;
+     const t=clamp((r0-target)/(r0-r));
+     map[i*4]=Math.atan2(mix(prev[1],s[1],t),mix(prev[0],s[0],t));
+     map[i*4+1]=age+t*step;
+     map[i*4+2]=Math.hypot(s[2],s[3]);map[i*4+3]=1;
+     i++;
+   }
+   age+=step;
+ }
+ if(i!==count)throw Error('No disk intersection');
+ return {mass,mu,roche,rs,radius,separation,period,l1,critical,rim,count,map,impact:map[4*count-4]};
+})();
+let scene='single', phaseB=.17, phaseS=.10, gasTime=0, amplified=false;
+let placing=false,placeId=null,holdPair=false,placementStart=null;
+let focusPart='system', phaseP=0,dayside=0;
+const kinds={single:0,sky:1,binary:2,donor:3,planet:4};
+const isPair=()=>scene==='binary'||scene==='donor'||scene==='planet';
+const zoomPreset=()=>scene==='single'?26:scene==='binary'?6.4:scene==='donor'?2.1:scene==='planet'?5:3.1;
+const openingZoom=()=>scene==='sky'?1:scene==='single'?20:zoomPreset();
+const inDetail=()=>focusPart!=='system'||goal.z>=Math.sqrt(zoomPreset());
+const defaultEl=()=>scene==='binary'?.345:scene==='donor'?.455:scene==='planet'?.24:.068;
+const defaultView=()=>({az:0,el:defaultEl(),z:openingZoom()});
+const minElevation=()=>groundView()?-1.39:focusPart!=='system'?.045:scene==='donor'?.115:scene==='planet'?(overview?.23:-1.2):-1.545;
+const isShow=()=>mode==='merge'||mode==='stream';
+const positionAngle=()=>scene==='planet'?phaseP:phaseS;
+const scaledSeparation=()=>scene==='planet'?planetA:starModel.separation;
+function advanceSystem(dt){
+ if(scene==='binary')phaseB=(phaseB+dt*TAU/22)%TAU;
+ if(scene==='donor'){
+   const d=dt*PI/starModel.period;
+   gasTime+=d;phaseS=(phaseS+d)%TAU;
+   if(holdPair&&focusPart==='system'){goal.az+=d;orbit.az+=d}
+ }
+ if(scene==='planet'&&!phaseHeld){
+   const t=dt*rockRate;
+   phaseP=(phaseP+TAU*t/rockYear)%TAU;
+   dayside=(dayside+t*TAU/rockYear)%TAU;
+ }
+}
+function axes(theta,el){
+ const A=[cos(theta),sin(theta)*sin(el),-sin(theta)*cos(el)];
+ const B=[-sin(theta),cos(theta)*sin(el),-cos(theta)*cos(el)];
+ return {A,B,theta};
+}
+function positionModel(cam){
+ const binary=scene==='binary',planet=scene==='planet';
+ const {A,B,theta}=axes((binary?phaseB:positionAngle())-cam.az,cam.el);
+ const distance=binary?pairSeparation:scaledSeparation();
+ const projection=k=>{
+   let scale=k*distance*cam.focal/(cam.r-k*distance*A[2]);
+   return [scale*(A[0]*cos(cam.roll)-A[1]*sin(cam.roll)),scale*(A[0]*sin(cam.roll)+A[1]*cos(cam.roll))];
+ };
+ const p=projection(binary?-.5:planet?0:-starModel.mu);
+ const q=projection(binary?.5:planet?1:1-starModel.mu);
+ const center=binary?.5:planet?0:.275*(1-smooth(2.1,4.7,orbit.z));
+ cam.x=-mix(p[0],q[0],center);
+ cam.y-=mix(p[1],q[1],center);
+ cam.model={A,B,p,q,distance,theta};
+}
+const I3=[1,0,0,0,1,0,0,0,1];
+function sendSystem(cam){
+ const kind=mode==='merge'?2:mode==='stream'?3:mode==='explore'?kinds[scene]:0;
+ gl.uniform1i(space.systemKind,kind);
+ if(kind<2)return;
+ const {A,B,distance,theta}=cam.model,m=starModel,mer=cam.merger;
+ const amplitude=mer?mer.h*(amplified?1e14:1):pairStrain*(amplified?1e15:1);
+ const ci=sin(cam.el),ph=mer?mer.phi:2*theta;
+ gl.uniform3fv(space.dirA,A);gl.uniform3fv(space.dirB,B);
+ gl.uniform2f(space.strain,amplitude*.5*(1+ci*ci)*cos(ph),amplitude*ci*sin(ph));
+ gl.uniform4f(space.systemData,distance,kind===4?0:m.mu,m.l1,m.rim);
+ gl.uniform4f(space.gasData,m.critical,m.impact,cam.flowAge??gasTime,m.roche);
+ gl.uniformMatrix3fv(space.pov,false,cam.pov||I3);
+ gl.uniform4f(space.collision,mer?1:0,mer?.blend||0,mer?.pulse||0,mer?.since||0);
+ gl.uniform4f(space.orbiter,planetRadius(),phaseP,cam.pov?1:0,cam.grace??1);
+ if(kind===4)gl.uniform4f(space.rockWorld,...cam.rock,cam.site?2:overview?1:0);
+ if(cam.pov)gl.uniform2f(space.skyMode,skyPhase,starBrightness*(mode==='stream'?.37:.53));
+ if(cam.site)sendSite(cam);
+ if(kind===3||kind===4){
+   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,tex[kind===4?1:0])
+ }
+}
+function buildFlow(){
+ const flowTex=texture(7);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.getExtension('OES_texture_float_linear')?gl.RGBA32F:gl.RGBA16F,starModel.count,1,0,gl.RGBA,gl.FLOAT,starModel.map);
+ gl.uniform1i(space.flowTex,7);
+}
+function streamPoint(f){
+ const m=starModel;
+ const i=clamp(f)*(m.count-1),a=Math.min(m.count-2,Math.floor(i));
+ const phi=mix(m.map[a*4],m.map[a*4+4],i-a),r=m.separation*mix(m.l1,m.rim,f);
+ return [cos(phi)*r,sin(phi)*r,0]
+}
+const cross3=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+// Eye and target are in a right-handed frame co-rotating with the donor.
+// Build a full three-axis basis for the rays, independent of the hole's bearing.
+function cameraPose(eye,aim,phase,focal,roll,lift,panX=0,panY=0){
+ const r=hypot(...eye),el=atan2(eye[2],hypot(eye[0],eye[1])),th=atan2(-eye[0],-eye[1]);
+ const {A,B,theta}=axes(th,el),N=cross3(A,B);
+ const transform=v=>A.map((x,i)=>x*v[0]+B[i]*v[1]+N[i]*v[2]);
+ let forward=unit(transform(combine(aim,1,eye,-1)));
+ let right=unit(cross3(forward,N));
+ forward=combine(forward,cos(panX),right,-sin(panX));
+ right=unit(cross3(forward,N));
+ forward=combine(forward,cos(panY),cross3(right,forward),-sin(panY));
+ const up=cross3(right,forward);
+ const pov=[...right,...up,...forward.map(v=>-v)];
+ return {r,el,az:phase-th,roll,focal,x:0,y:lift,fall:0,pov,
+         model:{A,B,theta,distance:scaledSeparation(),p:[0,0],q:[0,0]}};
+}
+function targetCamera(lift){
+ const m=starModel,z=orbit.z,y=lift*.86;
+ let aim=[0,0,0],d0=21,closest=7,fac=1.35;
+ if(focusPart==='star'){
+   aim=[m.separation,0,0];d0=53;closest=18;fac=1.12;
+ }else if(focusPart==='stream'){
+   aim=streamPoint(.54);d0=41;closest=4.2;fac=.96;
+ }else if(focusPart==='disk'){
+   d0=scene==='planet'?29:125;closest=scene==='planet'?10:17;fac=.98;
+ }
+ const denom=Math.min(1,innerWidth/innerHeight*1.42);
+ const D=Math.max(closest,d0/z);
+ const eye=combine(aim,1,[cos(orbit.az)*cos(orbit.el),sin(orbit.az)*cos(orbit.el),sin(orbit.el)],D);
+ const cam=cameraPose(eye,aim,scene==='planet'?0:positionAngle(),fac*denom*Math.max(1,z*closest/d0),.105,y);
+ cam.grace=focusPart==='star'?mix(.87,.68,smooth(1,2.7,z)):1;
+ return cam
+}
+function exploreCamera(){
+ const base=standard(),z=orbit.z;
+ const ratio=innerWidth/innerHeight,portrait=innerWidth<=865&&innerHeight>610;
+ const y=portrait?.07:innerHeight<471?.035:.048;
+ if(groundView())return siteCamera();
+ if(scene==='planet')return rockCamera(y);
+ if(focusPart!=='system')return targetCamera(y);
+ const d=clamp(innerHeight*.45,186,500);
+ let r=d,focal=1.05;
+ if(scene==='single'){
+  const t=clamp(Math.log(z)/Math.log(26));
+  r=d*Math.pow(20/d,t);focal=1.05*Math.pow(base.focal/1.05,t);
+  if(z<1)r/=z;
+  if(z>26){r=clamp(20/(z/26)**.67,14.3,20);focal=base.focal*z/26*r/20}
+ }else if(scene==='sky'){
+  focal*=z;
+ }else{
+  const binary=scene==='binary',planet=scene==='planet';
+  const a=binary?pairSeparation:scaledSeparation();
+  const wide=Math.min(1.05/d,(binary?.34:planet?.24:.45)*ratio/a,(binary?.22:planet?.22:.44)/a);
+  const fit=binary?Math.min(.82*ratio,1.24)/75:planet?Math.min(.388*ratio,.54)/a:Math.min(.50*ratio,.72)/a;
+  const t=clamp(Math.log(z)/Math.log(zoomPreset()));
+  const size=wide*(fit/wide)**t*(z<1?z:z>zoomPreset()?z/zoomPreset():1);
+  r=binary?Math.max(102,1.05/size):planet?Math.max(3.7*planetA,1.05/size):Math.max(440,1.05/size);
+  focal=r*size;
+ }
+ const cam={...base,az:orbit.az,el:orbit.el,focal,r,y};
+ if(isPair())positionModel(cam);
+ return cam;
+}
+
+// A low-luminosity, hypothetical intermediate-mass black hole. Distances
+// are measured in its own horizon radii. The planet is not enlarged.
+const rockMass=7000,rockRS=2.95325*rockMass,rockE=.2,rockI=.116,planetA=1700;
+const planetRadius=()=>2439.7/rockRS;
+const planetPeriod=()=>TAU*Math.sqrt(2*planetA**3)*rockRS/299792.458;
+const rockYear=planetPeriod(),rockRate=1000;
+let overview=false,phaseHeld=false;
+function kepler(M){
+ let E=M;
+ for(let i=0;i<6;i++)E-=(E-rockE*sin(E)-M)/(1-rockE*cos(E));
+ const x=planetA*(cos(E)-rockE),y=planetA*Math.sqrt(1-rockE*rockE)*sin(E);
+ return [x*cos(rockI),y,x*sin(rockI)];
+}
+function projectRock(cam,M){
+ const p=kepler(M),a=cam.model.A,b=cam.model.B,n=cross3(a,b);
+ const v=a.map((x,i)=>x*p[0]+b[i]*p[1]+n[i]*p[2]);
+ v[2]-=cam.r;
+ const s=cam.focal/(-v[2]);
+ return {v,q:[s*(v[0]*cos(cam.roll)-v[1]*sin(cam.roll)),s*(v[0]*sin(cam.roll)+v[1]*cos(cam.roll))]};
+}
+function finishRock(cam){
+ const {v,q}=projectRock(cam,phaseP);
+ cam.rock=v;cam.model.p=[0,0];cam.model.q=q;cam.model.distance=planetA;
+ return cam
+}
+function rockCamera(lift){
+ const p=kepler(phaseP),ratio=innerWidth/innerHeight,rad=hypot(...p);
+ const azimuth=atan2(p[1],p[0]),lat=atan2(p[2],hypot(p[0],p[1]));
+ if(focusPart==='planet'){
+  const az=azimuth+orbit.az,el=orbit.el;
+  const off=planetRadius()*Math.max(1.22,4.35/orbit.z);
+  const eye=combine(p,1,[cos(az)*cos(el),sin(az)*cos(el),sin(el)],off);
+  const cam=cameraPose(eye,p,0,1.07*Math.min(1,1.52*ratio)*Math.max(1,orbit.z/3.57),.13,lift);
+  return finishRock(cam);
+ }
+ if(focusPart!=='system'){
+  const cam=targetCamera(lift);
+  return finishRock(cam);
+ }
+ const r=overview?6180:3520,z=orbit.z;
+ let az,el,focal,roll=.135;
+ if(overview){
+   az=orbit.az+.82;el=clamp(orbit.el,.23,1.42);
+   focal=Math.min(.987,.96*ratio)*Math.pow(z/5,.7);roll=.078;
+ }else{
+   // A long-lens camera travels with the orbit. The small angular
+   // lead produces a transit across the bright disk, with parallax.
+   const offset=(r-rad)/(rad*r);
+   const drift=-4.3*cos(azimuth+.39)+5.3*sin(orbit.az);
+   const band=4.95-.048*drift*drift;
+   az=azimuth+PI*.5-drift*offset/cos(lat);
+   el=lat+offset*(sin(lat)*band+3.1*(orbit.el-defaultEl()));
+   const wide=clamp(5.7/innerHeight,.0034,.012);
+   const close=.057*Math.min(1,ratio*1.28);
+   const t=clamp(Math.log(z)/Math.log(5));
+   focal=r*wide*(close/wide)**t*(z<1?z:z>5?z/5:1);
+   roll=.128+.043*sin(azimuth);
+ }
+ const cam={r,az,el,roll,focal,x:0,y:lift,fall:0,model:axes(-az,el)};
+ return finishRock(cam)
+}
+function rockSlider(){
+ const value=Math.round((phaseP%TAU+TAU)%TAU*360/TAU);
+ if(!phaseHeld)$('#planetOrbit').value=value;
+ words('#orbitControl output',value+'°');
+}
+function changeOverview(value){
+ if(labels)toggleLabels();
+ focusPart='system';overview=value;
+ goal={az:0,el:overview?.447:defaultEl(),z:5};orbit={...goal};
+ $('#orbitView').setAttribute('aria-pressed',value);
+ words('#orbitView span',value?'Disk pass':'Full orbit');
+ $('#orbitView').title=value?'Track the planet in front of the disk':'See the full trajectory and position marker';
+ refreshTargets();zoom(1);caption();current=exploreCamera();
+ if(!value)ctx.clearRect(0,0,debrisCanvas.width,debrisCanvas.height)
+}
+function positionRock(e){
+ let best=Infinity,M=0;
+ for(let i=0;i<500;i++){
+   const t=i*TAU/500;
+   const [x,y]=screenOnOrbit(current,projectRock(current,t).q);
+   const d=(x-e.clientX)**2+(y-e.clientY)**2;
+   if(d<best){M=t;best=d}
+ }
+ phaseP=M;invalidate=true;
+}
+function drawRockOrbit(cam){
+ ctx.save();
+ ctx.setTransform(debrisCanvas.width/innerWidth,0,0,debrisCanvas.height/innerHeight,0,0);
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ ctx.lineWidth=placing?1.45:1.15;ctx.lineJoin='round';
+ ctx.shadowBlur=4;ctx.shadowColor='#030407';
+ for(let k=0;k<2;k++){
+  ctx.setLineDash(k?[3.5,5]:[]);
+  ctx.strokeStyle=k?'#ffe6ba7a':placing?'#ffe2b6f5':'#ffdaa5b8';
+  ctx.beginPath();let start=true;
+  for(let i=0;i<=420;i++){
+    const a=i*TAU/420;
+    if((kepler(a)[2]<0)!==!!k){start=true;continue}
+    const [x,y]=screenOnOrbit(cam,projectRock(cam,a).q);
+    if(start)ctx.moveTo(x,y);else ctx.lineTo(x,y);start=false;
+  }
+  ctx.stroke()
+ }
+ const [x,y]=screenOnOrbit(cam,cam.model.q);
+ ctx.setLineDash([]);ctx.strokeStyle='#fff2cf';ctx.lineWidth=1.2;
+ ctx.beginPath();ctx.arc(x,y,9,0,TAU);ctx.stroke();
+ ctx.beginPath();ctx.arc(x,y,2.4,0,TAU);ctx.fillStyle='#ffdeae';ctx.fill();
+ ctx.restore();
+}
+
+// A fixed site in the planet's rotating frame. The spin pole is the orbital
+// normal, and a synchronous spin follows mean anomaly, not true anomaly.
+const groundView=()=>scene==='planet'&&focusPart==='ground';
+const lensDefault=4.5;
+function siteCamera(){
+ const a=phaseP,p=kepler(a);
+ const u=[cos(rockI),0,sin(rockI)],v=[0,1,0],pole=cross3(u,v);
+ const meridian=direction(u,v,a+PI),east=cross3(pole,meridian);
+ const up=direction(meridian,pole,85.4*PI/180),south=cross3(east,up);
+ const eye=combine(p,1,up,planetRadius()+.0017/rockRS);
+ const r=hypot(...eye),th=atan2(-eye[0],-eye[1]),el=Math.asin(eye[2]/r);
+ const {A,B,theta}=axes(th,el),N=cross3(A,B);
+ const basis=x=>A.map((y,i)=>y*x[0]+B[i]*x[1]+N[i]*x[2]);
+ const local=x=>[dot(x,east),dot(x,up),dot(x,south)];
+ // Kepler velocity in units of c. Aberrate the central bearing forward,
+ // then inverse-boost camera rays to the local static lensing frame.
+ const f=atan2(p[1],dot(p,u));
+ const speed=1/sqrt(2*planetA*(1-rockE**2));
+ const beta=combine(u,-speed*sin(f),v,speed*(rockE+cos(f)));
+ const g=1/sqrt(1-dot(beta,beta)),toHole=unit(eye.map(x=>-x));
+ const light=unit(combine(toHole,1,beta,g+g*g/(g+1)*dot(beta,toHole)));
+ const altitude=Math.asin(dot(light,up)),bearing=atan2(dot(light,east),dot(light,south));
+ const z=orbit.z,az=bearing+orbit.az;
+ const right=direction(east,south,PI-az);
+ const level=direction(south,east,az);
+ const pitch=clamp(altitude+orbit.el-.023*(1-smooth(4.5,14,z)),-1.37,1.46);
+ const front=direction(level,up,pitch),top=cross3(right,front);
+ const backward=front.map(x=>-x);
+ const columns=fn=>[...fn(right),...fn(top),...fn(backward)];
+ const angular=2*Math.asin(1.5*Math.sqrt(3)*Math.sqrt(1-1/r)/r)*180/PI;
+ const cam={r,az:-th,el,roll:0,focal:z,x:0,y:.032,fall:0,pov:columns(basis),
+   model:{A,B,theta,distance:planetA,p:[0,0],q:[0,0]},rock:[0,0,0],
+   site:{axes:columns(local),light:local(light),velocity:basis(beta),angular,altitude}};
+ return cam;
+}
+function siteLens(z){
+ if(!groundView())return;
+ goal={az:0,el:0,z};zoom(1);invalidate=true;
+}
+function siteControls(){
+ const on=groundView();
+ for(const id of ['#orbitView','#placePlanet'])$(id).hidden=on;
+ for(const id of ['#naked','#telescope'])$(id).hidden=!on;
+ document.body.classList.toggle('onGround',on);
+ words('.tips span[data-pan]',on?'Drag to look':'Drag to orbit');
+ if(scene==='planet')caption();
+}
+function siteReadout(cam){
+ const facts=$$('.hero .facts span');
+ const detail=cam.site.angular.toFixed(3)+'° shadow';
+ const mag=(cam.focal<10?cam.focal.toFixed(1).replace(/\.0$/,''):cam.focal.toFixed(0))+'× optics';
+ if(facts[0].lastChild.nodeValue!==mag)facts[0].lastChild.nodeValue=mag;
+ if(facts[1].lastChild.nodeValue!==detail)facts[1].lastChild.nodeValue=detail;
+ $('#naked').setAttribute('aria-pressed',Math.abs(goal.z-1)<.01);
+ $('#telescope').setAttribute('aria-pressed',goal.z>15);
+}
+// One periodic elevation map. Ridged noise, overlapping crater rims and
+// ejecta share the same local metric coordinates at all viewing angles.
+let heightTexture=null;
+function surfaceMap(){
+ const side=512,mask=side-1,depth=new Float32Array(side*side);
+ let s=481013;
+ function ran(){s=Math.imul(s,1664525)+1013904223|0;return (s>>>0)/4294967296}
+ for(let n=4;n<=512;n*=2){
+   const field=Float32Array.from({length:n*n},ran);
+   const amp=.72*(4/n)**.845;
+   const fade=t=>t*t*(3-2*t);
+   for(let y=0;y<side;y++){
+    const j=y*n/side|0,g=fade(y*n/side-j),a=j*n,b=(j+1)%n*n;
+    for(let x=0;x<side;x++){
+     const i=x*n/side|0,k=(i+1)%n,f=fade(x*n/side-i);
+     let h=mix(mix(field[a+i],field[a+k],f),mix(field[b+i],field[b+k],f),g);
+     depth[y*side+x]+=amp*(.36*(h-.5)+.64*(.25-Math.abs(h-.5)));
+    }
+   }
+ }
+ for(let j=0;j<960;j++){
+   const X=ran()*side|0,Y=ran()*side|0,r=2+ran()**7*43,L=Math.ceil(r*1.7);
+   for(let y=-L;y<=L;y++)for(let x=-L;x<=L;x++){
+    const d=(x*x+y*y)/(r*r);
+    if(d>2.8)continue;
+    const rim=.53*Math.exp(-((d-.98)**2)*8.4);
+    depth[((Y+y)&mask)*side+((X+x)&mask)]+=r*.0027*(rim-Math.max(0,1-d)*1.15);
+   }
+ }
+ const pixels=new Uint16Array(depth.length);
+ for(let i=0;i<pixels.length;i++)pixels[i]=Math.round((.5+clamp(depth[i],-.499,.499))*65535);
+ heightTexture=texture(8,null,true);
+ const packed=new Uint8Array(2*pixels.length);
+ for(let i=0;i<pixels.length;i++){packed[2*i]=pixels[i]>>>8;packed[2*i+1]=pixels[i]&255}
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,side,side,0,gl.RG,gl.UNSIGNED_BYTE,packed);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+}
+function sendSite(cam){
+ if(!heightTexture)surfaceMap();
+ gl.uniformMatrix3fv(space.siteAxes,false,cam.site.axes);
+ gl.uniform3fv(space.siteSun,cam.site.light);
+ gl.uniform3fv(space.siteVelocity,cam.site.velocity);
+ gl.uniform2f(space.skyMode,skyPhase,starBrightness*.38);
+}
+
 function freeCam(dt){
- const a=1-Math.exp(-dt*12.4);
- for(const k in orbit){orbit[k]=mix(orbit[k],goal[k],a);if(Math.abs(orbit[k]-goal[k])<.00007)orbit[k]=goal[k]}
- const base=standard(),r=clamp(20/Math.pow(orbit.z,.67),14.3,42);
- return {...base,az:orbit.az,el:orbit.el,focal:base.focal*orbit.z*r/20,r};
+ const a=lowMotion?1:1-Math.exp(-dt*9.4);
+ for(const k in orbit){orbit[k]=k==='z'?orbit.z*(goal.z/orbit.z)**a:mix(orbit[k],goal[k],a);if(Math.abs(orbit[k]-goal[k])<.00007)orbit[k]=goal[k]}
+ return exploreCamera();
 }
 // Shape-preserving cubic interpolation keeps a level camera at the turning points.
 function pathFrame(track,p){
@@ -996,24 +2342,72 @@ const diveTrack=[
  [.975,.135,2.72,.244,.768,.303,.692,.089,1],
  [1,.079,2.72,.244,.96,.295,.76,.166,1]
 ];
-const contactTimes={fly:[[.286,.52],[.314,.86],[.338,.44],[.384,.91],[.425,.45],[.441,.72],[.493,1],[.502,.40],[.537,.58],[.577,.64]],dive:[[.239,.56],[.281,.91],[.294,.38],[.334,.55],[.347,1],[.377,.62],[.408,.82],[.427,.48]]};
+// Cockpit motion is a cinematic model of hull vibration, attitude
+// corrections and gas encounters. It does not change the ray paths
+// in the local rest frame or imply jolts from free fall itself.
+let shakeGain=1,rumbling=false;
+const contactTimes={
+ fly:[[.286,.52],[.314,.86],[.338,.44],[.384,.91],[.425,.45],[.441,.72],
+      [.493,1],[.502,.40],[.537,.58],[.577,.64],[.601,.58],[.625,.88],[.662,.46]],
+ dive:[[.239,.56],[.281,.91],[.294,.38],[.334,.55],[.347,1],[.377,.62],
+       [.408,.82],[.427,.48],[.483,.53],[.541,.64],[.659,.57],[.73,.44]],
+ stream:[[5.9,.23],[7.26,.36],[8.68,.58],[9.42,.39],[10.91,.77],[12.09,.52],
+   [13.92,.42],[16.65,.29],[19.1,.47],[21.42,.34],[24.93,.61],[26.71,.62],
+   [28.18,1],[28.39,.45],[29.51,.59],[32.44,.49],[34.91,.42],[37.73,.58],
+   [40.41,.65],[42.17,.76],[43.89,.54],[44.86,.97],[45.23,.67],[46.53,.79],
+   [47.99,.50],[50.1,.27]].map(([t,s])=>[t/56,s])
+};
+function flightMotion(which,p,level){
+ const seconds=which==='fly'?40:which==='dive'?36:56;
+ const t=p*seconds,amt=bumps?shakeGain:0;
+ let jolt=0,harsh=0,side=0;
+ if(amt)for(const [at,energy] of contactTimes[which]){
+   const x=t-at*seconds;
+   if(x<0||x>1.5)continue;
+   const e=energy*Math.exp(-x*5.2)*amt;
+   jolt+=e*Math.sin(x*(34+5*energy));
+   side+=e*Math.sin(x*22)*Math.cos(84*at);harsh+=e;
+ }
+ const k=level*amt;
+ const buzz=k*(sin(t*19.1)+.52*sin(t*32.45+1.2)+.23*sin(t*47.9));
+ const sway=k*(sin(t*10.3+.65)+.43*sin(t*17.91)+.29*sin(t*30.38));
+ return {jolt,harsh,buzz,roll:.023*jolt+.0032*sway,
+         pitch:.017*jolt+.0028*buzz+.0019*sway,yaw:.016*side+.0023*sway-.0014*buzz};
+}
+function stopRumble(){
+ if(rumbling&&typeof navigator.vibrate==='function')try{navigator.vibrate(0)}catch{}
+ rumbling=false;
+}
+function hullPulse(power){
+ if(!bumps||paused||document.hidden||document.querySelector('dialog[open]'))return;
+ const energy=clamp(power*shakeGain);
+ score.cue('impact',energy);
+ if(typeof navigator.vibrate==='function'){
+   try{rumbling=navigator.vibrate(energy>.72?[39,26,17]:Math.round(9+energy*35))}catch{}
+ }
+}
+function motionSettings(){
+ const update=()=>{
+   $('#shakePower').disabled=!bumps;
+   words('#shakeAmount',bumps?Math.round(100*shakeGain)+'%':'Off');
+   if(!bumps)stopRumble()
+ };
+ $('#shakePower').oninput=e=>{shakeGain=Number(e.target.value)/100;update();invalidate=true};
+ $('#haptics').addEventListener('click',update);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRumble()});
+ update();
+}
+
 function filmCam(which,p,start){
  const fly=which==='fly', [r,az,el,roll,focal,yaw,pitch,fall]=pathFrame(fly?flyTrack:diveTrack,p);
  let t=smooth(0,.105,p),view=viewScale();
  let active=fly?smooth(.20,.3,p)*(1-smooth(.57,.64,p)):smooth(.163,.274,p)*(1-smooth(.403,.477,p));
- let sec=p*(fly?40:36);
- let jolt=0,harsh=0;
- if(bumps)for(let [at,energy] of contactTimes[which]){
-   const a=(p-at)*(fly?40:36);
-   if(a>=0&&a<1.1){
-    const envelope=energy*Math.exp(-a*5.6);
-    jolt+=envelope*Math.sin(a*43.);harsh+=envelope;
-   }
- }
- const buzz=bumps?active*(Math.sin(sec*19)+.58*Math.sin(sec*29.45)):.0;
- return {r:mix(start.r,r,t),az:az+start.az,el:mix(start.el,el,t),roll:mix(start.roll,roll,t)+jolt*.022+buzz*.0018,
+ const shake=flightMotion(which,p,Math.max(active,fly?.88*smooth(.48,.625,p)*(1-smooth(.63,.73,p)):.64*smooth(.39,.52,p)*(1-smooth(.68,.8,p))));
+ const {jolt,harsh,buzz}=shake;
+ active=Math.max(active,fly?.17*smooth(.56,.6,p)*(1-smooth(.681,.73,p)):.10*smooth(.42,.5,p)*(1-smooth(.72,.79,p)));
+ return {r:start.r>42?start.r*Math.pow(r/start.r,t):mix(start.r,r,t),az:az+start.az,el:mix(start.el,el,t),roll:mix(start.roll,roll,t)+shake.roll,
  focal:mix(start.focal,focal*mix(view,1,.32*smooth(.13,.45,p)),t),
- y:mix(start.y,.022,t),pitch:pitch+look.y+.013*jolt+.0019*buzz,yaw:yaw*view+look.x-.008*jolt+.001*buzz,fall,
+ y:mix(start.y,.022,t),pitch:pitch+look.y+shake.pitch,yaw:yaw*view+look.x+shake.yaw,fall,
  fade:fly?1:1-smooth(.926,.995,p),light:(fly?1:1-.36*smooth(.48,.95,p))*(1-.38*active),
  active,harsh,jolt,buzz};
 }
@@ -1026,7 +2420,7 @@ function apparentRadius(r,psi){
  function val(j){const idx=(j*(N+1)+ix)*4+channel;return mix(RAYS[idx],RAYS[idx+4],f)}
  while(b>a+1){let j=(a+b)>>1;if(val(j)>u)a=j;else b=j}
  const w=(a+clamp((u-val(a))/(val(b)-val(a)||1)))/(M-1)*2-1;
- return Math.tan(2*Math.atan(geodesic.tcrit*Math.exp(w*Math.abs(w)*6.5)));
+ return Math.tan(2*Math.atan(geodesic.tcrit*Math.exp(w*Math.abs(w)*geodesic.span)));
 }
 const debrisCanvas=$('#sparks'),ctx=debrisCanvas.getContext('2d');
 const grains=[];
@@ -1060,12 +2454,12 @@ function passage(cam,p,dt){
    }
    ctx.restore();
    if(!paused&&lastImpact>=0&&p>lastImpact&&p-lastImpact<.025){
-    for(const [at,energy] of contactTimes[mode])if(lastImpact<at&&p>=at)score.cue('impact',energy)
+    for(const [at,energy] of contactTimes[mode]||[])if(lastImpact<at&&p>=at)hullPulse(energy)
    }
  }
  lastImpact=p;
  const jolt=cam.jolt||0,buzz=cam.buzz||0;
- cockpit.style.transform='scale(1.013) translate('+(-1.8*jolt)+'px,'+(2.9*jolt+.54*buzz)+'px) rotate('+(-.38*jolt)+'deg)';
+ cockpit.style.transform='scale(1.022) translate('+(-2.6*jolt-.46*buzz)+'px,'+(3.8*jolt+.88*buzz)+'px) rotate('+(-.49*jolt-.048*buzz)+'deg)';
 }
 
 
@@ -1077,6 +2471,150 @@ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const combine=(a,u,b,v)=>[a[0]*u+b[0]*v,a[1]*u+b[1]*v,a[2]*u+b[2]*v];
 const unit=a=>{const n=hypot(...a)||1;return a.map(i=>i/n)};
 const direction=(a,b,theta)=>combine(a,cos(theta),b,sin(theta));
+let sceneStart=null;
+let overhead=false;
+const mergerLength=46, starLength=56;
+// x=a/(GM/c²), tau=t/(GM/c³), eta=1/4. Use the circular quadrupole
+// energy loss until x=7. Later stages use a smooth illustrative bridge
+// to damped quadrupole ringing, not a numerical-relativity solution.
+function mergerAt(t,offset=0){
+ const M=RS/299792.458;
+ const initial=12, end=7, span=(initial**4-end**4)/12.8;
+ const t0=34, t1=38;
+ const a=(initial**4-12.8*span*clamp(t/t0))**.25;
+ const orbit0=offset+(initial**2.5-a**2.5)/8;
+ const plunge=clamp((t-t0)/(t1-t0)),since=Math.max(0,t-t1);
+ const rate0=span/(t0*end**1.5),rate1=3.25;
+ const th=orbit0+4*(rate0*plunge+(rate1-rate0)*plunge**2*.5);
+ const blend=smooth(36.77,38.12,t),decay=Math.exp(-.86*since);
+ const omega=mix(mix(2/a**1.5,.36,plunge**2),.553,1-Math.exp(-2.4*since));
+ // Continuous phase and instantaneous display frequency at the join.
+ const phi=2*th+8.25*since-1.75*(1-Math.exp(-2.4*since))/2.4;
+ const sep=a-(2.3*plunge+1.7*plunge**3);
+ const h=(48*pairStrain)*mix(1/a,.36,plunge**2)*decay;
+ return {sep,phi,th,h,blend,frequency:omega/(TAU*M)*1000,since,
+  pulse:decay*Math.cos(phi)*smooth(36.1,37.96,t)};
+}
+function mergerCamera(t){
+ const s=sceneStart,b=mergerAt(t,s.angle-s.az);
+ const el=overhead?PI*.5-.002:mix(s.el,.62,smooth(0,7,t))+.115*sin(t*.143)-.49*smooth(31,43,t);
+ const az=s.az;
+ const theta=b.th;
+ const model={...axes(theta,el),distance:b.sep,p:[0,0],q:[0,0]};
+ const scale=Math.min(1,innerWidth/innerHeight*.79);
+ const overheadScale=mix(.029,.036,smooth(0,29,t));
+ const r=84,focal=r*scale*mix(overhead?overheadScale:.041,overhead?.026:.032,smooth(35,44,t));
+ return {r,az,el,roll:overhead?0:.108+.052*sin(t*.16),focal,x:0,y:.015,model,merger:b,
+  yaw:look.x*.22,pitch:look.y*.22,light:1};
+}
+// Cubic Hermite interpolation of position and gaze in physical space.
+// Knots use time in seconds and local Schwarzschild radii.
+function trackVector(track,t,key){
+ let i=0;while(i<track.length-2&&t>track[i+1][0])i++;
+ const a=track[i],b=track[i+1],dt=b[0]-a[0],u=clamp((t-a[0])/dt);
+ function tangent(j,n){
+  if(j===0||j===track.length-1)return 0;
+  return (track[j+1][key][n]-track[j-1][key][n])/(track[j+1][0]-track[j-1][0]);
+ }
+ return a[key].map((v,n)=>mix(v,b[key][n],u*u*(3-2*u))+dt*u*(1-u)*((1-u)*tangent(i,n)-u*tangent(i+1,n)));
+}
+const flightPath=(()=>{
+ const s=starModel.separation;
+ const point=(f,x,y,z)=>combine(streamPoint(f),1,[x,y,z],1);
+ return [
+  [0,[s+44,-45,30],[s-1,0,1]],
+  [4,[s+21,-23,19],[s-3,-1,4]],
+  [7,[s+8,-12,14.8],[s-6,-2,7.5]],
+  [10,[s-1,-5.5,12.7],[s-12,-2,8.4]],
+  [13,[s-10.8,-3.8,10.4],point(.08,0,-.4,2.2)],
+  [16,point(.03,1,-4.3,6),point(.28,0,0,1.8)],
+  [20,point(.33,1,-4.1,4.2),point(.57,0,0,1.35)],
+  [24,point(.65,1.2,-4,3.6),point(.87,0,0,1.05)],
+  [27,point(.92,1,-3.2,4.1),point(1,-6,4,1.1)],
+  [29,point(1,-2.7,-1.7,4.6),[56,37,1.6]],
+  [32,[54,40,6.8],[25,35,1.9]],
+  [35,[31,41,7.5],[4,15,2.1]],
+  [38,[10,30,4.3],[-1,4,.9]],
+  [41,[-1,15,2.6],[.35,0,.1]],
+  [43.5,[-4.6,5.7,1.25],[.2,-.8,.1]],
+  [45.5,[-5.3,-.48,.97],[0,-1.8,.16]],
+  [47.5,[-4,-7.3,1.7],[.3,-.95,.17]],
+  [50,[1,-19,4],[0,1,0]],
+  [53,[17,-56,12],[3.4,1,0]],
+  [56,[55,-149,40],[23,0,0]]
+ ];
+})();
+function streamCamera(t){
+ const pos=trackVector(flightPath,t,1),aim=trackVector(flightPath,t,2);
+ const age=sceneStart.gas+t*PI/starModel.period;
+ const angle=sceneStart.angle+age-sceneStart.gas;
+ const tight=smooth(38,45,t)*(1-smooth(46,51,t));
+ const nearStar=smooth(3,8,t)*(1-smooth(10,16,t));
+ const path=smooth(10,16,t)*(1-smooth(28,34,t));
+ const bank=-.12*sin(t*.36)+.21*tight-.11*path;
+ const focal=(.865-.19*tight+.08*path-.066*nearStar)*mix(.74,1.,viewScale());
+ const cam=cameraPose(pos,aim,angle,focal,bank,.016,look.x,look.y);
+ const activity=.55*nearStar+.47*path+.34*smooth(25,28,t)*(1-smooth(29,34,t))+
+                .44*smooth(29,36,t)*(1-smooth(40,46,t))+.92*tight;
+ const shake=flightMotion('stream',t/starLength,Math.min(1,activity));
+ cam.flowAge=age;cam.active=.06*nearStar+.23*path+.24*tight+.04*activity;
+ cam.jolt=shake.jolt;cam.buzz=shake.buzz;cam.harsh=shake.harsh;
+ cam.roll+=shake.roll;cam.pitch=shake.pitch;cam.yaw=shake.yaw;
+ cam.fade=1;cam.grace=1.-nearStar*.21;
+ cam.starRange=hypot(pos[0]-starModel.separation,pos[1],pos[2]);
+ return cam;
+}
+function rememberScene(which){
+ if(which==='merge'){
+  overhead=false;$('#aboveFilm').setAttribute('aria-pressed',false);
+ }
+ sceneStart={az:orbit.az,el:clamp(Math.abs(orbit.el),.25,.89),angle:which==='merge'?phaseB:phaseS,gas:gasTime};
+}
+function showReport(t,cam){
+ const mer=cam.merger;
+ const phase=mer?(t<27?'Inspiral':t<34?'Final orbits':t<36.88?'Plunge':t<38.35?'Merger':t<43?'Ringdown':'One black hole'):
+  (t<5?'White dwarf approach':t<12?'Above the surface':t<16?'Roche overflow':t<26.5?'Riding the plasma stream':t<30.5?'The impact hot spot':t<38?'Across the disk':t<42?'Inner orbit':t<48?'Black hole flyby':'Outbound');
+ words('#phase',phase);
+ words('#elapsed',clock(t));seek.value=Math.round(1000*t/duration);
+ seek.style.setProperty('--pos',t/duration*100+'%');seek.setAttribute('aria-valuetext',clock(t)+' of '+clock(duration));
+ if(mer){
+  const rem=t>=43;
+  words('#range',rem?'8.18 million M☉':mer.frequency.toFixed(3)+' mHz');
+  words('#unit',rem?'Remnant mass':'Wave frequency');
+  const tag=t<34?(mer.sep*RS/1e6).toFixed(1)+' million km apart':t<37.3?'Closing in':t<38.4?'Common shadow':t<43?'Fading waves':'4.84% radiated';
+  words('#filmTitle',amplified?'Merger  /  Wave effect ×10¹⁴':'Merger  /  '+tag);
+  words('#jumpFilm',t>=31?'From start':'Final orbits');
+  $('#jumpFilm').title=t>=31?'Replay from the start':'Skip ahead to the final orbits';
+  const ci=sin(cam.el);let path='';
+  for(let k=0;k<=112;k++){
+    const frame=mergerAt(t-(112-k)*.071,sceneStart.angle-sceneStart.az);
+    const y=19-17*(frame.h/(48*pairStrain*.36))*(.5+.5*ci*ci)*cos(frame.phi);
+    path+=(k?'L':'M')+(k*1.5)+' '+y.toFixed(2);
+  }
+  $('#chirp').setAttribute('d',path);
+ }else{
+  const star=t<14;
+  const km=Math.round((star?cam.starRange:cam.r)*starModel.rs);
+  words('#range',km.toLocaleString('en-US')+' km');
+  words('#unit',star?'To star center':'To black hole');
+  cockpit.style.opacity=.86*smooth(0,2,t);
+  passage(cam,t/duration,0);
+ }
+ const step=mer?(t>=38?2:t>=34?1:0):(t>=43?2:t>=27?1:0);
+ if(step>beat&&beat>=0)score.cue(step===2?'cross':'launch');beat=step;
+}
+function finishShow(){
+ if(mode==='merge'){
+   pause(true);words('#leave span','Back to binary');
+   $('#pause').setAttribute('aria-label','Replay merger');$('#pause').title='Replay merger (Space)';
+   return
+ }
+ done=true;clean(false);score.drive(0);score.cue('finish');
+ words('#conclusion','Flyby complete');words('#result','Beyond the disk');
+ words('#summary','You skimmed the white dwarf, followed its plasma to the hot spot and swung past the black hole. The camera stayed outside the event horizon.');
+ finale.hidden=false;focusButton('#again');
+}
+
 function launchCamera(){
  const c=standard();
  // Give a distant launch point room to pass through the shot.
@@ -1093,7 +2631,7 @@ function findHit(cam,sx,sy){
  const beta=len>.0001?atan2(py,px)-cam.roll:1.02;
  const T=direction(B.x,B.y,beta);
  const q=Math.log(Math.max(.00001,Math.tan(ang/2)/g.tcrit));
- const row=clamp((.5+.5*Math.sign(q)*sqrt(Math.abs(q)/6.5))*(M-1),0,M-1.00001);
+ const row=clamp((.5+.5*Math.sign(q)*sqrt(Math.abs(q)/g.span))*(M-1),0,M-1.00001);
  const i=Math.floor(row),frac=row-i;
  function ray(k){
    const c=Math.min(2,Math.floor(k/N)),idx=(i*(N+1)+k-c*N)*4+c;
@@ -1468,7 +3006,54 @@ const topics=[
  ['Accretion disk','Gas circling the black hole heats up and radiates. Gas moving toward you appears brighter than gas moving away, an effect called relativistic beaming.','The bright thin disk here starts at the innermost stable circular orbit, three horizon radii from the center. This is an idealized way to see the light bending around a much quieter real black hole.']
 ];
 function link(url,label){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>'}
+function showSystemGuide(){
+ const article=$('#guide');
+ const intro='<h3>Explore the sky</h3><p>Use 1–5 to switch scenes. Scroll or pinch to zoom and drag to change the viewing angle. Z changes the scale or recenters the surface camera. R resets the camera. Space pauses the scene. H hides the controls.</p>';
+ const maps=link('https://www.solarsystemscope.com/textures/','Solar System Scope')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
+ if(scene==='binary'){
+   article.innerHTML='<h2>Binary black holes</h2>'+
+   '<p>These two hypothetical black holes each have the mass of 4.3 million Suns. They orbit their common center of mass once every '+(pairPeriod/3600).toFixed(1)+' hours at a separation of '+(pairSeparation*RS/1e6).toFixed(1)+' million km. One circuit takes 22 seconds here at 1×.</p>'+
+   '<h3>Light from the far disk</h3><p>Select <strong>Edge-on view</strong> and watch the disks line up. The nearer hole bends light from the farther one into arcs. Gas approaching you looks brighter. Each hole uses the original nonrotating light paths. Combining them in two successive steps approximates the binary. This leaves out spin, light travel delays and the full evolving spacetime.</p>'+
+   '<h3>From orbit to merger</h3><p>The small trace shows one polarization of the gravitational waves. The dominant wave cycles twice per orbit and carries away energy. The explorer repeats one orbit at fixed separation. <strong>Merge</strong> jumps ahead to the final orbits. The timeline lets you slow down, pause and revisit the encounter.</p>'+
+   '<p><strong>Overhead</strong> looks down the orbital axis so you can see the separation shrink. <strong>Final orbits</strong> jumps to the last few turns. At the end you can inspect the remnant, replay the sequence or return to the wider binary.</p>'+
+   '<p>The early spiral uses the leading quadrupole energy loss for a circular binary. The wave frequency and strength rise as the orbit shrinks. The last plunge, common shadow and fading vibrations use a visual approximation. Time is compressed, with the final seconds slowed to follow the plunge. For two equal, initially nonspinning holes, we use a final mass of about 95.16% of the total. The remaining energy escapes as gravitational waves.</p>'+
+   '<p>The final black hole would spin. The illustration retains the nonrotating lens model for the settled shadow. The shapes of the merging shadows and the heated gas are illustrative. The bright light comes from gas. The waves themselves are invisible.</p>'+
+   '<p>Passing waves change the apparent directions of distant stars. With <strong>Amplify waves</strong> off, the model uses a reference distance of 100 million parsecs. The shift is too small to see. Switch it on to magnify that shift by 10¹⁵ during the steady orbit or 10¹⁴ during the stronger merger. Pause and toggle it to compare the same stars.</p>'+
+   '<p>The trace shows the rising frequency and damped ringdown. Both polarizations perturb apparent star positions using the plane-wave response at a distant observer. The stronger arcs around the disks come from the masses bending light.</p>'+intro+
+   '<p class="credits">'+link('https://ligo.org/wp-content/uploads/2023/09/flyer8.pdf','LIGO on merger stages')+' · '+link('https://arxiv.org/abs/1305.5991','Remnant simulations')+' · '+link('https://science.nasa.gov/svs/supermassive-black-hole-binary-simulation-visualizations-in-4k/','NASA on hot binary gas')+'</p>'+
+   '<p class="credits">'+link('https://www.nasa.gov/universe/new-nasa-visualization-probes-the-light-bending-dance-of-binary-black-holes/','NASA on binary lensing')+' · '+link('https://www.ligo.caltech.edu/page/gw-sources','LIGO on inspiral')+' · '+link('https://academic.oup.com/mnras/article/524/3/3609/7225536','Gravitational waves and stellar positions')+'</p>';
+ }else if(scene==='donor'){
+   const m=starModel;
+   article.innerHTML='<h2>Stellar accretion</h2>'+
+   '<p>A one-solar-mass white dwarf orbits a black hole of 160 solar masses. At a radius of 5,500 km, the star is about 12 times the radius of the horizon and more than four times the apparent shadow radius. This is a hypothetical compact binary.</p>'+
+   '<h3>From star to disk</h3><p>The star fills its Roche lobe, the region where its gravity can hold on to gas in the rotating system. Gas spills through the saddle point between the bodies. Its sideways motion carries it into orbit. Look for a bright spot where it meets the disk. The gas gradually loses angular momentum, heats up and moves inward.</p>'+
+   '<p>The orbital separation is about 62,700 km. The period is '+m.period.toFixed(1)+' seconds, played at half speed at 1×. Drag the star or use <strong>Move star</strong> to choose its position. The separation stays fixed to keep gas flowing. <strong>Follow star</strong> turns the camera with the orbit.</p>'+
+   '<h3>Explore the flow</h3><p>Choose <strong>Star</strong>, <strong>Stream</strong>, <strong>Disk</strong> or <strong>Black hole</strong> below the scene menu. Each camera stays with its target while you drag to orbit and zoom. <strong>System</strong> restores the full view.</p>'+
+   '<p><strong>Flyby POV</strong> takes a virtual camera over the star, along the plasma stream and past the inner disk. The path and timing are choreographed. The radiation and tides would make this route extremely hostile to a spacecraft.</p>'+
+   '<h3>What is modeled</h3><p>The star’s surface follows the Roche potential. The stream follows gravity and the rotating-frame forces until disk impact. Its launch speed and disk edge are estimates. The disk gets hotter inward and brightens at the impact. Much of this radiation would be outside visible wavelengths. Its colors, brightness and rapid inner motion are adjusted for visibility. The model omits magnetic forces, full fluid dynamics, long-term mass loss and orbital decay.</p>'+
+   '<h3>Surface and cockpit</h3><p>The donor has a simulated convective atmosphere. Bright rising cells, cooler lanes and a recolored solar map give texture to the surface. The cells are magnified and their timing is illustrative. The facing side also receives light from the disk.</p>'+
+   '<p>The cockpit jolts depict course corrections and the hull’s response near gas. Free fall itself feels weightless. In View settings, use <strong>Cockpit bumps</strong> and <strong>Vibration intensity</strong> to adjust the motion and any supported device pulses. The cabin soundtrack is cinematic.</p>'+intro+
+   '<p class="credits">'+link('https://arxiv.org/abs/1307.2810','Tremblay et al. on white dwarf granulation')+'</p>'+
+   '<p class="credits">'+link('https://imagine.gsfc.nasa.gov/science/objects/mass_exchange.html','NASA on mass transfer')+' · '+link('https://iopscience.iop.org/article/10.1088/0004-637X/794/1/9','White dwarf overflow')+' · '+link('https://ui.adsabs.harvard.edu/abs/1983ApJ...268..368E/abstract','Eggleton’s Roche radius')+'<br>Surface texture by '+maps+'.</p>';
+ }else if(scene==='planet'){
+   article.innerHTML='<h2>Planetary orbit</h2>'+
+    '<p>A rocky world the size of Mercury orbits a hypothetical black hole with the mass of 7,000 Suns. The planet has a radius of 2,440 km. The black hole’s horizon radius (Rₛ) is about 20,673 km.</p>'+
+    '<h3>From the ground</h3><p><strong>Surface POV</strong> places you 1.7 metres above an airless crater basin at 85.4° north. We assume one rotation per orbit, with the spin pole perpendicular to the orbit. At this latitude the black hole stays low in the sky. The camera follows it as the changing orbital speed makes it swing against the horizon.</p>'+
+    '<p>Start at 4.5×, choose <strong>1× sky</strong> for a 53° vertical field of view or use <strong>Telescope</strong> to study the shadow. Drag to look around. <strong>Recenter</strong> restores the opening composition. The same angular scale applies to the rocks and sky.</p>'+
+    '<p>As you move from the nearest to the farthest part of the orbit, the shadow’s apparent diameter shrinks from about 0.219° to 0.146°. The readout estimates the angular diameter for a stationary observer at your radius. The view also accounts for the change in light direction caused by the planet’s orbital velocity. The terrain is imagined. The exposure lets you see the disk, stars and ground together.</p>'+
+    '<h3>Across the light</h3><p><strong>Disk pass</strong> tracks the planet with a long lens. The planet is much closer to the camera than the bright inner disk, so you can see its dark silhouette without enlarging it. Choose <strong>Globe</strong> for an exterior close-up.</p>'+
+    '<h3>Above the disk</h3><p>The orbit is tilted by 6.6° and has an eccentricity of 0.20. At closest approach the planet is 28.1 million km from the hole and about 3.25 million km above the disk plane. It crosses that plane twice, both times at 1,632 Rₛ, beyond the modeled outer edge at 1,500 Rₛ.</p>'+
+    '<p><strong>Full orbit</strong> marks the planet with a small circle. The solid line shows the part above the disk and the dotted line shows the part below. Choose <strong>Move planet</strong> and tap along the path, or set the <strong>Phase</strong> slider. Phase measures elapsed orbital time, with 0° at closest approach.</p>'+
+    '<p>The orbit follows Kepler’s equation, a good approximation at this distance. At 1×, one second represents 1,000 seconds, so the 11.9-hour orbit takes about 43 seconds. We assume a faint disk and enhance its light for visibility, especially the cooler outer gas in the wide view. The model leaves out erosion, heat damage and long-term orbital changes.</p>'+intro+
+    '<p class="credits">'+link('https://science.nasa.gov/mercury/facts/','NASA on Mercury')+' · '+link('https://science.nasa.gov/missions/hubble/hubble-finds-best-evidence-for-elusive-mid-sized-black-hole/','Intermediate-mass black holes')+' · '+link('https://www.lns.cornell.edu/~seb/celestia/orbital-parameters.html','Orbital elements')+'<br>Mercury texture by '+maps+'.</p>';
+ }else{
+   article.innerHTML='<h2>Star field</h2><p>In this view, only the background stars and dust remain. The black hole, disk and their bending of light are switched off.</p><p>This is an imagined panorama of the Milky Way. Turn off <strong>Sky drift</strong> to hold the sky still, or change the star brightness to see the fainter dust lanes.</p>'+intro;
+ }
+ const d=$('#details');if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('.cross').focus({preventScroll:true});
+}
+
 function showGuide(num=-1){
+ if(scene!=="single")return showSystemGuide();
  const t=topics[num],article=$('#guide');
  if(t){
   article.innerHTML='<h2>'+t[0]+'</h2><p>'+t[1]+'</p><p>'+t[2]+'</p><button id="more" class="action glass">About the model</button>';
@@ -1476,6 +3061,7 @@ function showGuide(num=-1){
  }else article.innerHTML=`<h2>Sagittarius A*</h2>
  <p>At the heart of our Milky Way, a supermassive black hole holds the mass of about 4.3 million Suns. Astronomers weighed it by tracking the orbits of nearby stars.</p>
  <h3>What the light shows</h3>
+ <p>The wide sky frames the shadow at about the apparent size of a bright star in this panorama. Choose <strong>Close-up</strong> or press Z for the original close view. Use 1–5 to switch scenes. The binary, donor and planet scenes are separate hypothetical systems.</p>
  <p>This model traces light through the curved spacetime of a nonrotating black hole. Its event horizon has a radius of about 12.7 million km. The visible dark shadow extends well beyond that boundary.</p>
  <p>Sagittarius A* feeds very little today. A bright, thin disk and an imagined star field make the lensing easier to see here. The disk colors, glare and brightness are artistic. The model omits spin and light travel delays.</p>
  <h3>Flights and object drops</h3>
@@ -1501,11 +3087,13 @@ function createPins(){
 }
 function toggleLabels(){
  if(mode!=='explore')return;
+ if(scene!=="single"){pairLabels();return}
  labels=!labels;$('#labels').setAttribute('aria-checked',labels);$('#legend').hidden=!labels;painted='';
- if(labels){goal.z=clamp(goal.z,.72,1.15);if(Math.abs(goal.el)<.022)goal.el=.068}
+ if(labels){goal.z=26;if(Math.abs(goal.el)<.022)goal.el=.068}
  invalidate=true;
 }
 function paintLabels(cam){
+ if(isPair()){drawPairLabels(cam);return}
  const W=innerWidth,H=innerHeight,portrait=W/H<1.08,dense=W<650;
  const key=[W,H,cam.focal,cam.el].join('|');if(key===painted)return;
  painted=key;
@@ -1519,7 +3107,7 @@ function paintLabels(cam){
  }
  const a=flip*.94+dir;
  const targets=[diskPoint(-1,.98,4.78),[cx+Math.cos(a)*R,cy-Math.sin(a)*R],[cx-.42*R,cy-.24*R*flip],diskPoint(1,-Math.max(.105,Math.min(.74,Math.abs(cam.el)*1.48)),4.69)];
- const top=$('header').getBoundingClientRect().bottom+21,bottom=$('#explorer').getBoundingClientRect().top-23;
+ const top=Math.max($('header').getBoundingClientRect().bottom,$('#scenes').getBoundingClientRect().bottom)+21,bottom=$('#explorer').getBoundingClientRect().top-23;
  let svg='';
  pins.forEach((pin,i)=>{
   let sign=i%2?1:-1,upper=flip*(i>1?-1:1)>0;
@@ -1584,6 +3172,8 @@ function makeWorlds(){
  choose(3)
 }
 function pause(value){
+ if(!value&&mode==='merge'&&elapsed>=duration&&duration>0)seekTo(0);
+ if(value)stopRumble();
  paused=value;invalidate=true;
  let b=$('#pause'),label=paused?'Play':'Pause';
  b.setAttribute('aria-label',label);b.title=label+' (Space)';
@@ -1608,21 +3198,24 @@ function revealControls(){
  quietTimer=setTimeout(()=>$('#reveal').classList.add('quiet'),2200)
 }
 function start(which){
+ if(mode==='explore'&&(which==='merge'||which==='stream'))rememberScene(which);
+ $('#waveFilm').hidden=$('#waveTrack').hidden=which!=='merge';
  if(mode==='explore'){preflight={...current};wasPaused=paused;mark=simTime}
  $('#aimer').hidden=true;lastImpact=lastShot=-1;dragId=null;markSky=skyPhase;
  if(mode!=='explore'&&mode!=='aim')markSky=sequenceSky;
  else sequenceSky=markSky;
  mode=which;document.body.dataset.mode=mode;touches.clear();look={x:0,y:0};
  elapsed=0;beat=-1;done=false;invalidate=true;
- duration=which==='dive'?36:which==='fly'?40:plan.hit.kind==='capture'?12:17;
- words('#duration',clock(duration));words('#leave span',which==='throw'?'Exit throw':'Exit flight');
- words('#filmTitle',which==='throw'?world.name+'  /  True scale':which==='dive'?'Horizon plunge':'Orbital flyby');
+ duration=which==='merge'?mergerLength:which==='stream'?starLength:which==='dive'?36:which==='fly'?40:plan.hit.kind==='capture'?12:17;
+ words('#duration',clock(duration));words('#leave span',which==='merge'?'Back to binary':which==='throw'?'Exit throw':'Exit flight');
+ words('#filmTitle',which==='merge'?'Binary merger':which==='stream'?'Stellar flyby  /  Pilot view':which==='throw'?world.name+'  /  True scale':which==='dive'?'Horizon plunge':'Orbital flyby');
  $('#legend').hidden=true;$('#sequence').hidden=false;$('#leave').hidden=false;$('#clean').hidden=false;
- $('.timeline').hidden=false;finale.hidden=true;cockpit.hidden=which==='throw';
+ $('.timeline').hidden=false;finale.hidden=true;cockpit.hidden=which==='throw'||which==='merge';
  $('#space').style.cursor=which==='throw'?'crosshair':'';pause(false);toggleRates(false);
  score.cue('launch');canvas.focus({preventScroll:true});
 }
 function exit(){
+ stopRumble();$('#waveTrack').hidden=$('#waveFilm').hidden=true;
  $('#aimer').hidden=true;dragId=null;lastImpact=lastShot=-1;
  done=false;finale.hidden=true;clean(false);
  mode='explore';document.body.dataset.mode=mode;
@@ -1632,6 +3225,7 @@ function exit(){
  canvas.focus({preventScroll:true})
 }
 function finish(){
+ if(isShow()){finishShow();return}
  if(done)return;
  done=true;clean(false);toggleRates(false);score.drive(0,mode==='dive'?.92:.1);
  if(mode!=='dive')score.cue('finish');
@@ -1685,20 +3279,340 @@ function report(p,cam,frame){
  beat=num;
 }
 function seekTo(t){
+ if(mode==="merge"&&paused&&t<duration){$("#pause").title="Play (Space)";$("#pause").setAttribute("aria-label","Play")}
+ stopRumble();
  elapsed=clamp(t,0,duration);beat=-1;lastImpact=lastShot=-1;
  if(done){done=false;finale.hidden=true}
  invalidate=true;
 }
+const scenes={
+ planet:['Model system','Rocky planet','Disk transit','mass','7,000 solar masses','orbit',''],
+ single:['Milky Way','Galactic Center','Sagittarius A<sup>*</sup>','mass','4.3 million solar masses','distance','27,000 light-years away'],
+ sky:['Milky Way','Stellar panorama','Star field','distance','Stars only','eye','Unlensed sky'],
+ binary:['Model system','Equal masses','Binary black holes','mass','4.3 million Suns each','orbit',(pairPeriod/3600).toFixed(1)+' h orbit'],
+ donor:['Model system','Mass transfer','Stellar accretion','mass','160 solar masses','distance','White dwarf donor']
+};
+function caption(){
+ const content=scenes[scene].slice();
+ if(scene==='planet'){
+  content[1]=overview?'Orbit and position marker':'Rocky planet';
+  content[2]=overview?'Planetary orbit':'Disk transit';
+  content[6]=(planetPeriod()/3600).toFixed(1)+' h orbit';
+  if(groundView()){
+   content[0]='Rocky planet';content[1]='85.4° N';content[2]='Surface POV';
+   content[3]='eye';content[4]='4.5× optics';content[5]='dive';content[6]='Shadow';
+  }else if(focusPart==='planet')content[2]='Rocky globe';
+  rockSlider();
+ }
+ if(placing){
+   content[1]='Choose an orbital position';
+   content[2]=scene==='planet'?'Place the planet':'Place the star';content[4]='Tap or drag to place';content[6]=scene==='planet'?'Inclined orbit':'Fixed separation';
+ }else if(scene==='binary'&&amplified){
+   content[1]='Wave effect ×10¹⁵';
+ }
+ const [topic,tag,title,ic1,val1,ic2,val2]=content;
+ $('.hero .eyebrow').innerHTML='<b></b>'+topic+' <span>/</span>'+tag;
+ $('#sceneTitle').innerHTML=title;
+ const spans=$$('.hero .facts span');
+ for(const [i,icon,label] of [[0,ic1,val1],[1,ic2,val2]]){
+  spans[i].innerHTML='<i></i>';putIcon(spans[i].firstChild,icon);spans[i].append(label)
+ }
+ const name=$('#sceneTitle').textContent;
+ document.title='Horizon — '+name;
+ $('#info').title='About '+name;
+ $('#info').setAttribute('aria-label',$('#info').title);
+ canvas.setAttribute('aria-label',name+'. Drag or press arrow keys to orbit. Use plus and minus to zoom.'+(scene==='donor'?' Drag the white dwarf to move it on its orbit.':''));
+}
 function zoom(ratio){
  if(mode!=='explore')return;
- goal.z=clamp(goal.z*ratio,labels?.72:.44,labels?1.15:2.75);invalidate=true;
- $('#in').disabled=goal.z>=(labels?1.15:2.75);
- $('#out').disabled=goal.z<=(labels?.72:.44);
+ const min=groundView()?.61:overview?.9:focusPart!=='system'?.54:labels&&scene==='single'?19:.43;
+ const max=groundView()?165:focusPart!=='system'?(focusPart==='stream'?16:focusPart==='disk'?10:8):scene==='single'?(labels?30:70):scene==='binary'?(labels?6.6:10.2):scene==='planet'?(placing||labels?5:9):scene==='donor'?(labels||placing?2.1:8):6;
+ goal.z=clamp(goal.z*ratio,min,max);
+ $('#in').disabled=goal.z>=max;
+ $('#out').disabled=goal.z<=min;
+ const transit=scene==='planet'&&(overview||focusPart!=='system');
+ words('#focus span',transit?'Disk pass':focusPart!=='system'?'System':inDetail()?'Sky view':'Close-up');
+ $('#focus').setAttribute('aria-pressed',inDetail()&&!overview);
+ $('#focus').title=(transit?'Track the planet in front of the disk':focusPart!=='system'?'Show the whole system':inDetail()?'Return to the wide sky':'Zoom in for detail')+' (Z)';
+ if(groundView()){
+   words('#focus span','Recenter');
+   $('#focus').title='Recenter on the black hole and horizon (Z)';
+ }
+ invalidate=true;
+}
+function switchScale(){
+ if(mode!=='explore')return;
+ if(groundView()){siteLens(lensDefault);return}
+ if(scene==='planet'&&overview){if(placing)place(false);else changeOverview(false);return}
+ if(focusPart!=='system'){setTarget('system');return}
+ if(inDetail()&&labels&&scene==='single')toggleLabels();
+ goal.z=inDetail()?1:zoomPreset();zoom(1);
+}
+function refreshTargets(){
+ siteControls();
+ $('#targets').hidden=scene!=='planet'&&scene!=='donor';
+ words('#targets [data-target=system]',scene==='planet'?'Disk pass':'System');
+ for(const b of $$('#targets button')){
+   const id=b.dataset.target;
+   b.hidden=scene==='planet'?id==='star'||id==='stream':id==='planet'||id==='ground';
+   b.setAttribute('aria-pressed',id===focusPart&&!overview);
+ }
+ $('#followStar').disabled=placing||focusPart!=='system';
+ $('#followStar').setAttribute('aria-checked',focusPart!=='system'||holdPair);
+ $('#labels').disabled=placing;
+}
+function setTarget(part){
+ if(mode!=='explore'||!['donor','planet'].includes(scene))return;
+ if(placing)place(false);
+ if(labels)toggleLabels();
+ if(overview)changeOverview(false);
+ focusPart=part;
+ const angles={star:[-2.03,.42],stream:[-1.72,.61],disk:[-1.54,.43],hole:[-1.5,.126],planet:[-2.27,.27]};
+ if(part==='ground')goal={az:0,el:0,z:lensDefault};
+ else if(part==='system')goal=defaultView();
+ else {const [az,el]=angles[part];goal={az,el,z:1}}
+ orbit={...goal};refreshTargets();zoom(1);painted='';
+ current=exploreCamera();
 }
 function reset(){
  if(mode!=='explore'){start(mode);return}
- goal={az:Math.round(orbit.az/TAU)*TAU,el:.068,z:1};zoom(1);
+ if(groundView()){siteLens(lensDefault);return}
+ if(placing)place(false,true);
+ if(labels)toggleLabels();
+ if(focusPart!=='system')setTarget('system');
+ goal=defaultView();goal.az=Math.round(orbit.az/TAU)*TAU;
+ if(scene==='binary')phaseB=.17;
+ if(scene==='planet'){phaseP=0;if(overview)changeOverview(false);caption()}
+ if(scene==='donor'){phaseS=.10;holdPair=false;$('#followStar').setAttribute('aria-checked','false')}
+ zoom(1);
 }
+function selectScene(key){
+ if(mode!=='explore'||!scenes[key]||scene===key)return;
+ if(placing)place(false,true);
+ if(labels)toggleLabels();
+ if(overview)changeOverview(false);
+ focusPart='system';scene=key;document.body.dataset.scene=key;
+ for(const b of $$('#scenes button'))b.setAttribute('aria-pressed',b.dataset.scene===scene);
+ for(const [k,id] of [['single','soloActions'],['binary','binaryActions'],['donor','donorActions'],['sky','skyActions'],['planet','planetActions']])$('#'+id).hidden=k!==key;
+ const toSky=key==='sky';
+ goal=defaultView();
+ if(toSky){goal.az=orbit.az;goal.el=clamp(orbit.el,minElevation(),1.545)}
+ orbit={...goal};
+ if(key==='binary')phaseB=.17;
+ if(key==='planet')phaseP=0;
+ if(key==='donor')phaseS=.10;
+ $('#legend').toggleAttribute('data-pair',isPair());
+ $('#labels').title='Show or hide labels (L)';
+ touches.clear();toggleRates(false);painted='';
+ refreshTargets();caption();zoom(1);
+ current=exploreCamera();
+ updateSceneControls(current);
+}
+function updateSceneControls(cam){
+ if(scene==='planet')rockSlider();
+ if(cam.site)siteReadout(cam);
+ if(scene!=='binary')return;
+ const edge=Math.abs(goal.el)<.12;
+ words('#incline span',edge?'Tilt view':'Edge-on view');
+ $('#incline').title=edge?'Return to an inclined orbit':'Watch the near black hole bend the far disk';
+ const ci=Math.sin(cam.el),phi=2*cam.model.theta;
+ let line='';
+ for(let i=0;i<=40;++i){
+    const y=11-9*(1+ci*ci)*.5*Math.cos(phi-(40-i)*.24);
+    line+=(i?'L':'M')+(1+i)+' '+y.toFixed(2);
+ }
+ $('#wavePath').setAttribute('d',line)
+}
+function screenOnOrbit(cam,offset){
+ return [innerWidth*.5+innerHeight*(cam.x+offset[0]),innerHeight*(.5-cam.y-offset[1])];
+}
+function place(on,cancel=false){
+ if(on===placing)return;
+ const planet=scene==='planet';
+ if(on){
+   if(focusPart!=='system')setTarget('system');
+   placementStart={angle:positionAngle()};
+   if(labels)toggleLabels();
+   if(planet&&!overview)changeOverview(true);
+   if(goal.z>zoomPreset()){goal.z=zoomPreset();orbit.z=goal.z;zoom(1);current=exploreCamera()}
+   touches.clear();
+ }else{
+   if(cancel){if(planet)phaseP=placementStart.angle;else phaseS=placementStart.angle}
+   placeId=null;placementStart=null;ctx.clearRect(0,0,debrisCanvas.width,debrisCanvas.height);
+ }
+ placing=on;document.body.classList.toggle('placing',on);
+ if(planet){
+   $('#orbitView').disabled=on;
+   if(!on)changeOverview(false);
+ }
+ const button=planet?'#placePlanet':'#placeStar';
+ $(button).setAttribute('aria-pressed',on);
+ words(button+' span',on?'Done':planet?'Move planet':'Move star');
+ $('#followStar').disabled=on;
+ $('#labels').disabled=on;
+ zoom(1);
+ caption();invalidate=true;
+ if(on)canvas.focus({preventScroll:true});
+}
+function choosePhase(e){
+ if(scene==='planet'){positionRock(e);return}
+ // Invert the orbital ellipse about the framing point.
+ const cam=current, a=cam.roll;
+ const baseY=cam.y+mix(cam.model.p[1],cam.model.q[1],.275);
+ const dx=e.clientX-innerWidth*.5,dy=innerHeight*(.5-baseY)-e.clientY;
+ if(hypot(dx,dy)<2)return;
+ const angle=cam.az+atan2((dy*cos(a)-dx*sin(a))/Math.max(.001,sin(cam.el)),dx*cos(a)+dy*sin(a));
+ phaseS=angle;
+ painted='';invalidate=true;
+}
+function drawPlacement(cam){
+ const mu=starModel.mu,r=starModel.separation;
+ const ref=cam.y+mix(cam.model.p[1],cam.model.q[1],.275);
+ ctx.save();
+ ctx.setTransform(debrisCanvas.width/innerWidth,0,0,debrisCanvas.height/innerHeight,0,0);
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ ctx.beginPath();
+ for(let i=0;i<=240;i++){
+   const t=i/240*TAU,dx=cos(t),dy=sin(t)*sin(cam.el),dz=-sin(t)*cos(cam.el);
+   const scale=k=>cam.focal*k*r/(cam.r-k*r*dz);
+   const f=.725*(scale(1-mu)-scale(-mu))*innerHeight;
+   const x=innerWidth*.5+f*(dx*cos(cam.roll)-dy*sin(cam.roll));
+   const y=innerHeight*(.5-ref)-f*(dy*cos(cam.roll)+dx*sin(cam.roll));
+   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.setLineDash([5,6]);ctx.strokeStyle='#ffe2b6c9';ctx.lineWidth=1.1;ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.stroke();
+ const [x,y]=screenOnOrbit(cam,cam.model.q);
+ const apparent=starModel.roche*r*cam.focal*innerHeight/(cam.r-(1-mu)*r*cam.model.A[2]);
+ ctx.save();ctx.globalCompositeOperation='destination-out';ctx.shadowBlur=0;
+ ctx.beginPath();ctx.arc(x,y,apparent*1.32+6,0,TAU);ctx.fill();ctx.restore();
+ ctx.beginPath();ctx.setLineDash([]);ctx.arc(x,y,apparent*1.32+6,0,TAU);ctx.stroke();
+ ctx.restore();
+}
+function handlePlacementKey(key){
+ if(!placing)return false;
+ if(key==='escape')place(false,true);
+ else if(key==='enter')place(false);
+ else if(['arrowleft','arrowright','arrowdown','arrowup'].includes(key)){
+  const step=key==='arrowleft'||key==='arrowup'?.10:-.10;
+  if(scene==='planet')phaseP+=step;else phaseS+=step;invalidate=true;
+ }else return false;
+ return true;
+}
+function systemControls(){
+ $('#aboveFilm').onclick=()=>{
+   overhead=!overhead;$('#aboveFilm').setAttribute('aria-pressed',overhead);
+   look={x:0,y:0};invalidate=true;
+ };
+ $('#jumpFilm').onclick=()=>{
+   seekTo(elapsed>=31?0:31);pause(false);
+ };
+ $('#naked').onclick=()=>siteLens(1);
+ $('#telescope').onclick=()=>siteLens(Math.min(65,36*innerWidth/innerHeight));
+ $('#targets').onclick=e=>{const b=e.target.closest('[data-target]');if(b)setTarget(b.dataset.target)};
+ $('#merge').onclick=()=>start('merge');$('#streamFly').onclick=()=>{if(placing)place(false);start('stream')};
+ $('#planetOrbit').oninput=e=>{phaseP=TAU*(+e.target.value)/360;rockSlider();invalidate=true};
+ $('#planetOrbit').onpointerdown=()=>{phaseHeld=true};
+ for(const ev of ['change','pointerup','pointercancel','lostpointercapture','blur'])$('#planetOrbit').addEventListener(ev,()=>{phaseHeld=false});
+ $('#orbitView').onclick=()=>changeOverview(!overview);
+ $('#placePlanet').onclick=()=>place(!placing);
+ $('#scenes').addEventListener('click',e=>{
+  const b=e.target.closest('[data-scene]');if(b)selectScene(b.dataset.scene);
+ });
+ $('#focus').onclick=switchScale;
+ $('#waves').onclick=$('#waveFilm').onclick=()=>{
+  amplified=!amplified;$('#waves').setAttribute('aria-checked',amplified);$('#waveFilm').setAttribute('aria-checked',amplified);
+  caption();invalidate=true;
+ };
+ $('#incline').onclick=()=>{
+   goal.el=Math.abs(goal.el)<.12?.345:.025;
+   if(!inDetail()){goal.z=zoomPreset();zoom(1)}
+   invalidate=true;
+ };
+ $('#followStar').onclick=()=>{
+  holdPair=!holdPair;$('#followStar').setAttribute('aria-checked',holdPair);invalidate=true;
+ };
+ $('#placeStar').onclick=()=>place(!placing);
+ $('#driftSwitch').onclick=()=>$('#starsMove').click();
+ $('#skyBrightness').oninput=e=>{
+  $('#bright').value=e.target.value;$('#bright').dispatchEvent(new Event('input'));
+ };
+ canvas.addEventListener('pointerdown',e=>{
+  if(mode!=='explore'||focusPart!=='system'||(scene!=='donor'&&scene!=='planet')||e.button!==0||!e.isPrimary||touches.size)return;
+  const cam=current;if(!cam.model)return;
+  if(!placing){
+   const [x,y]=screenOnOrbit(cam,cam.model.q);
+   const r=scene==='planet'?planetRadius()*cam.focal*innerHeight/(-cam.rock[2]):
+     starModel.roche*starModel.separation*cam.focal*innerHeight/(cam.r-(1-starModel.mu)*starModel.separation*cam.model.A[2]);
+   if(hypot(e.clientX-x,e.clientY-y)>Math.max(14,r*1.18))return;
+   place(true);
+  }
+  placeId=e.pointerId;canvas.setPointerCapture(placeId);choosePhase(e);
+  e.stopImmediatePropagation();e.preventDefault()
+ },true);
+ canvas.addEventListener('pointermove',e=>{
+  if(placeId===e.pointerId){e.stopImmediatePropagation();choosePhase(e)}
+ },true);
+ canvas.addEventListener('pointerup',e=>{
+  if(placeId===e.pointerId){choosePhase(e);place(false);e.stopImmediatePropagation()}
+ },true);
+ for(const n of ['pointercancel','lostpointercapture'])canvas.addEventListener(n,e=>{
+  if(placeId===e.pointerId)place(false,true)
+ },true);
+ canvas.addEventListener('dblclick',e=>{
+  if(mode==='explore'&&focusPart==='system'&&(scene==='donor'||scene==='planet')){
+    e.stopImmediatePropagation();if(placing)place(false);
+  }
+ },true);
+ refreshTargets();caption();zoom(1);
+}
+function drawPairLabels(cam){
+ const W=innerWidth,H=innerHeight,model=cam.model;
+ const u=screenOnOrbit(cam,model.p),v=screenOnOrbit(cam,model.q);
+ const sign=u[0]<=v[0]?1:-1;
+ const pad=W<600?7:15, up=Math.max($('header').getBoundingClientRect().bottom,$('#scenes').getBoundingClientRect().bottom,$('#targets').getBoundingClientRect().bottom)+8;
+ const down=$('#explorer').getBoundingClientRect().top-9;
+ let items=scene==='binary'?[['Black hole A',u,-sign,-1],['Black hole B',v,sign,1]]:
+ [['Black hole',u,-sign,-1],[scene==='planet'?'Rocky planet':'White dwarf',v,sign,1]];
+ if(scene==='donor'){
+  const {A,B}=model, angle=starModel.impact, k=starModel.rim;
+  const offset=A.map((x,j)=>model.distance*((k*cos(angle)-starModel.mu)*x+k*sin(angle)*B[j]));
+  const m=cam.focal/(cam.r-offset[2]);
+  const xy=screenOnOrbit(cam,[m*(offset[0]*cos(cam.roll)-offset[1]*sin(cam.roll)),m*(offset[1]*cos(cam.roll)+offset[0]*sin(cam.roll))]);
+  items.push(['Hot spot',xy,sign,-1]);
+ }
+ let svg='', placed=[];
+ pins.forEach((pin,i)=>{
+   pin.hidden=i>=items.length||down-up<70;
+   if(pin.hidden)return;
+   const [name,[x,y],s,d]=items[i];
+   if(pin.textContent!==name){pin.textContent=name;pin.title='Learn about '+name.toLowerCase()}
+   const w=pin.offsetWidth,h=pin.offsetHeight;
+   let left=clamp(x+(s>0?1:-1)*Math.min(.12*W,119)-(s<0?w:0),pad,W-pad-w);
+   let top=clamp(y+d*(W<600?68:99)-h/2,up,down-h);
+   const overlaps=(l,t)=>placed.some(([a,b,c])=>l<a+c+5&&l+w+5>a&&Math.abs(b-t)<h+6);
+   if(overlaps(left,top)){
+     for(let j=0;j<8;j++){
+      const ny=clamp(top+(j%2?-1:1)*(h+8)*(1+(j>>1)),up,down-h);
+      if(!overlaps(left,ny)){top=ny;break}
+     }
+   }
+   placed.push([left,top,w]);
+   pin.style.left=left+'px';pin.style.top=top+'px';
+   const ex=clamp(x,left+8,left+w-8),ey=top+(top>y?0:h);
+   svg+='<path d="M'+x+' '+y+' L'+ex+' '+ey+'" stroke="#ffe2b6aa" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#ffdfa9" stroke="#3d2819bb" stroke-width="1.5"/>';
+ });
+ $('#leaders').innerHTML=svg;
+}
+function pairLabels(){
+ if(scene==='sky'||placing||groundView())return;
+ if(focusPart!=='system')setTarget('system');
+ labels=!labels;$('#labels').setAttribute('aria-checked',labels);$('#legend').hidden=!labels;
+ painted='';
+ pins.forEach((pin,i)=>{pin.hidden=false;pin.textContent=topics[i][0];pin.title='Learn about the '+topics[i][0].toLowerCase()});
+ if(labels){goal.z=zoomPreset();zoom(1)}
+ invalidate=true;
+}
+
 function fullIcon(){
  const full=!!(document.fullscreenElement||document.webkitFullscreenElement);
  const label=full?'Exit full screen':'Full screen';
@@ -1713,7 +3627,7 @@ async function fullscreen(){
  }catch{clean(true)}
 }
 function controls(){
- makeWorlds();createPins();aimControls();visualSettings();score.show();pause(paused);
+ makeWorlds();createPins();aimControls();visualSettings();motionSettings();systemControls();score.show();pause(paused);
  for(let rate of [.25,.5,1,1.5,2,4]){
    const b=document.createElement('button');b.dataset.rate=rate;b.innerHTML=rate+'×<i></i>';putIcon(b.lastChild,'tick');b.onclick=()=>setRate(rate);$('#rates').appendChild(b)
  }
@@ -1768,8 +3682,8 @@ function controls(){
    a.x=e.clientX;a.y=e.clientY;
    if(before)zoom(distance()/before);
    else if(mode==='explore'){
-    const k=2.73/(Math.max(600,innerHeight)*Math.sqrt(goal.z));
-    goal.az-=dx*k;goal.el=clamp(goal.el+dy*k,-1.545,1.545);
+    const k=groundView()?1/(innerHeight*goal.z):2.73/(Math.max(600,innerHeight)*Math.sqrt(Math.max(.66,goal.z/zoomPreset())));
+    goal.az+=(groundView()?1:-1)*dx*k;goal.el=clamp(goal.el+dy*k,minElevation(),1.545);
     if(labels&&Math.abs(goal.el)<.0001)goal.el=.0001;
    }else if(mode!=='throw'){
      look.x=clamp(look.x-dx*2.7/innerWidth,-1.35,1.35);look.y=clamp(look.y+dy*2/innerHeight,-.95,.95);
@@ -1785,6 +3699,13 @@ function controls(){
    if(e.ctrlKey||e.altKey||e.metaKey||$('dialog[open]'))return;
    let key=e.key.toLowerCase();
    if(key!=='m')score.wake();
+
+   if(handlePlacementKey(key)){e.preventDefault();return}
+   if(mode==='explore'&&!e.repeat){
+     if(key>='1'&&key<='5'&&key.length===1){selectScene(['sky','single','binary','donor','planet'][Number(key)-1]);e.preventDefault();return}
+     if(key==='z'){switchScale();e.preventDefault();return}
+     if(e.target.type==='range'&&key.startsWith('arrow'))return;
+   }
    if(key==='escape'){
      if(!$('#rates').hidden)toggleRates(false);
      else if(document.body.classList.contains('clean'))clean(false);
@@ -1815,8 +3736,8 @@ function controls(){
    else if(key==='-')zoom(1/1.14);
    else if(key.startsWith('arrow')){
     if(mode==='explore'){
-     goal.az+=key==='arrowright'?.105:key==='arrowleft'?-.105:0;
-     goal.el=clamp(goal.el+(key==='arrowup'?.065:key==='arrowdown'?-.065:0),-1.545,1.545);
+     goal.az+=(key==='arrowright'?.105:key==='arrowleft'?-.105:0)*(groundView()?-1/goal.z:1);
+     goal.el=clamp(goal.el+(key==='arrowup'?.065:key==='arrowdown'?-.065:0)/(groundView()?goal.z:1),minElevation(),1.545);
     }else if(key==='arrowleft'||key==='arrowright')seekTo(elapsed+(key==='arrowleft'?-2:2));
    }else return;
    invalidate=true;e.preventDefault();score.cue('tap')
@@ -1836,6 +3757,10 @@ function visualSettings(){
  const show=()=>{
   words('#brightness',Math.round(starBrightness*100)+'%');
   $('#starsMove').setAttribute('aria-checked',skyDrift);
+
+  $('#driftSwitch').setAttribute('aria-checked',skyDrift);
+  $('#skyBrightness').value=Math.round(starBrightness*100);
+  words('#skyLight output',Math.round(starBrightness*100)+'%');
   $('#haptics').setAttribute('aria-checked',bumps);
   words('#pixelCount',w+' × '+h+' rendered pixels');
  };
@@ -1857,7 +3782,7 @@ function onFrame(now){
  let drift=mode==='explore'&&Object.keys(orbit).some(k=>orbit[k]!==goal[k]);
  const idle=((mode==='explore'&&!drift&&!touches.size)||mode==='aim'&&dragId===null);
  let turning=mode!=='explore'&&!touches.size&&(look.x!==0||look.y!==0);
- const stopped=!!$('dialog[open]')||paused||done;
+ const stopped=!!$('dialog[open]')||paused||done||placing;
  if(!invalidate&&!dirtySize){
    if((stopped&&!drift&&!turning)||done){last=now;requestAnimationFrame(onFrame);return}
    if(idle&&dt<.031){requestAnimationFrame(onFrame);return}
@@ -1881,14 +3806,14 @@ function onFrame(now){
  last=now;invalidate=false;
  if(!stopped){
    if(mode==='explore'||mode==='aim'){simTime+=dt*speed;if(skyDrift)skyPhase+=dt*speed*.004;
-    if(mode==='aim')mark=simTime}
+    if(mode==='aim')mark=simTime;else advanceSystem(dt*speed)}
    else elapsed=Math.min(duration,elapsed+dt*speed);
  }
  if(turning){
    for(const k of ['x','y']){look[k]*=Math.exp(-dt*2.9);if(Math.abs(look[k])<.0001)look[k]=0}
  }
  let body=null,p=0;
- if(mode==='explore')current=freeCam(dt);
+ if(mode==='explore'){current=freeCam(dt);updateSceneControls(current)}
  else if(mode==='aim'){
    current=plan.hit.cam;trace(current.r,0);
    ctx.clearRect(0,0,debrisCanvas.width,debrisCanvas.height);previewPlan()
@@ -1896,7 +3821,10 @@ function onFrame(now){
  else{
    p=elapsed/duration;
    simTime=mark+elapsed;skyPhase=markSky+(skyDrift?elapsed*.004:0);
-   if(mode==='throw'){
+   if(isShow()){
+     current=mode==='merge'?mergerCamera(elapsed):streamCamera(elapsed);
+     showReport(elapsed,current);
+   }else if(mode==='throw'){
      ctx.clearRect(0,0,debrisCanvas.width,debrisCanvas.height);
      const f=throwFrame(p,world,preflight);current=f.cam;body=f.body;
      report(p,current,f);
@@ -1905,18 +3833,19 @@ function onFrame(now){
    }
  }
  render(current,simTime,body);
- if(mode==='explore'&&labels)paintLabels(current);
+ if(mode==='explore'&&labels)paintLabels(current);if(scene==='planet'&&overview)drawRockOrbit(current);else if(placing)drawPlacement(current);
  if(now-audioLast>90||paused){
-  let power=mode==='dive'?.23+.7*smooth(.12,.85,p):mode==='fly'?.15+.7*Math.pow(Math.sin(PI*p),2):mode==='throw'?.10+.59*Math.pow(Math.sin(PI*p),2):touches.size?.1:.0;
+  let power=mode==='merge'?.06+.73*Math.exp(-((elapsed-38)**2)/15):mode==='stream'?.11+.43*smooth(6,20,elapsed)+.24*smooth(38,46,elapsed):mode==='dive'?.23+.7*smooth(.12,.85,p):mode==='fly'?.15+.7*Math.pow(Math.sin(PI*p),2):mode==='throw'?.10+.59*Math.pow(Math.sin(PI*p),2):touches.size?.1:.0;
   score.drive(stopped?0:power,stopped?.78:mode==='dive'?smooth(.86,1,p):0);audioLast=now;
  }
- if(mode!=='explore'&&mode!=='aim'&&p>=1)finish();
+ if(mode!=='explore'&&mode!=='aim'&&p>=1&&!(mode==='merge'&&paused))finish();
  if(!stopped&&quality==='auto'){
   if(!perfStart){perfStart=now;numFrames=0;cost=0}
   numFrames++;cost+=dt;
   if(now-perfStart>1500){
     const fps=numFrames/cost;
-    if(fps<22&&scale>baseQuality*.68)scale=Math.max(baseQuality*.68,scale*.88);
+    const lowerBound=baseQuality*(fps<14?.43:.66);
+    if(fps<22&&scale>lowerBound)scale=Math.max(lowerBound,scale*(fps<14?.75:.88));
     else if(fps>=(idle?28:43)&&scale<baseQuality)scale=Math.min(baseQuality,scale*1.075);
     if(Math.round(innerWidth*scale)!==w){dirtyScale=true;invalidate=true}perfStart=0;
   }
